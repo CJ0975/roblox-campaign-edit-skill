@@ -1,0 +1,3 @@
+# Audio sync correction prompt
+
+Rebuild the audio from the supplied VO and SFX sources. Trim every MP3’s leading silence before scheduling. Sync the camera shutter to the flash/zoom-out first frame, every whoosh to the first frame of its slide, ding/pop to arrow/circle, meme sounds to their reaction pictures, check to the green flicker, and VINE BOOM to Pikachu. Use the user-selected outro riser and make its audible end exactly match the final video frame. Do not remove normal meme or essential SFX; only suppress FAHHHH heavily. Use short event clips and brief narration ducking so all cues remain audible in the final AAC. Check the isolated SFX bus and the final AAC output separately.
