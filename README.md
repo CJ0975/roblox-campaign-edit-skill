@@ -30,6 +30,10 @@ A GitHub-ready reusable production skill for an AI agent editing narration-led R
 
 No skill can guarantee success when source media is missing, corrupt, unsuitable, or when a required destination is not specified. This package is intentionally fail-safe: it asks instead of guessing and measures the final output instead of trusting intermediate files.
 
-## GitHub status
+## GitHub repository
 
-The GitHub connector is not enabled/available in the current session. This folder is prepared for direct upload once the destination repository and branch/path are confirmed. Do not put an access token into this package.
+The complete skill is uploaded here:
+
+https://github.com/CJ0975/roblox-campaign-edit-skill
+
+Entrypoint: `SKILL.md` on the `main` branch. The repository contains the full skill directory, scripts, prompts, templates, examples, and changelog. No access token is stored in the repository.
