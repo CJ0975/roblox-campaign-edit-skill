@@ -1,0 +1,14 @@
+output_start,output_end,source_clip,source_start,purpose,vo_or_caption,event,transition,mirror_allowed,safe_zone_notes
+0.00,2.58,SOURCE_ID,0.00,hook,opening narration,flash+zoom+camera-flash,,NO,logo above caption
+2.58,4.54,SOURCE_ID,0.00,throw proof,throw narration,arrow+ding,slide-left,NO,arrow tip on target
+4.54,6.82,SOURCE_ID,0.00,miss/fight continues,miss narration,circle+pop,,NO,circle before reaction
+6.82,9.90,SOURCE_ID,0.00,close-range payoff,payoff narration,reaction,,NO,do not cover action
+9.90,11.70,SOURCE_ID,0.00,movement/FPS,movement narration,movement-whoosh,slide-right,NO,keep HUD readable
+11.70,16.02,SOURCE_ID,0.00,throw trail,throw narration,,,NO,match projectile
+16.02,17.64,SOURCE_ID,0.00,timer/match claim,match narration,,,NO,show factual timer
+17.64,19.60,SOURCE_ID,0.00,winner result,winner narration,green-flicker+check,,NO,visible but restrained
+19.60,21.38,SOURCE_ID,0.00,one-on-one mode,mode narration,,,NO,mode label readable
+21.38,24.06,SOURCE_ID,0.00,four-on-four mode,mode narration,,slide-up,NO,mode label readable
+24.06,26.80,SOURCE_ID,0.00,western town,round narration,,,NO,avoid right action rail
+26.80,27.82,SOURCE_ID,0.00,warehouse,round narration,,,NO,avoid text mirroring
+27.82,33.85,SOURCE_ID,0.00,final throw/CTA,CTA narration,VINE+CTA+riser,slide-left,NO,riser ends exactly at video end
