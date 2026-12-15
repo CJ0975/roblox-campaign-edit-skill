@@ -1,0 +1,20 @@
+{
+  "project": "PROJECT_NAME",
+  "duration_seconds": 33.85,
+  "sample_rate": 48000,
+  "visual_master": "path/to/approved-or-source-video.mp4",
+  "voice_file": "path/to/voice-normalized.wav",
+  "caption_json": "path/to/approved-captions.json",
+  "whisper_json": "path/to/approved-whisper.json",
+  "output_video": "path/to/final.mp4",
+  "output_audio": "path/to/final-mix.wav",
+  "intro_source": "path/to/camera-flash-sound-effect.mp3",
+  "outro_riser_source": "path/to/popular-riser-metallic-sound-effect.mp3",
+  "events_file": "templates/sfx-event-plan.json",
+  "mix": {
+    "voice_target_lufs": -16.0,
+    "fixed_headroom_linear": 0.90,
+    "true_peak_target_dbfs": -1.5,
+    "only_strongly_attenuate": ["FAHHHH"]
+  }
+}
