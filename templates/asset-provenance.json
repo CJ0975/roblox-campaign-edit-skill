@@ -1,0 +1,26 @@
+{
+  "project": "PROJECT_NAME",
+  "assets": [
+    {
+      "local_name": "camera-flash-sound-effect.mp3",
+      "type": "audio",
+      "source_url_or_drive_id": "SOURCE_ID_OR_URL",
+      "usage": "intro flash/zoom-out",
+      "lead_silence_trimmed": true
+    },
+    {
+      "local_name": "popular-riser-metallic-sound-effect.mp3",
+      "type": "audio",
+      "source_url_or_drive_id": "SOURCE_ID_OR_URL",
+      "usage": "outro CTA riser",
+      "lead_silence_trimmed": true
+    },
+    {
+      "local_name": "reaction-or-logo.png",
+      "type": "visual",
+      "source_url_or_drive_id": "SOURCE_ID_OR_URL",
+      "usage": "relevant reaction or branding",
+      "text_free_for_mirroring": false
+    }
+  ]
+}
