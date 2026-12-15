@@ -1,0 +1,3 @@
+# Master production prompt
+
+Edit this as a narration-led Roblox campaign video, not a literal reupload. Preserve the supplied final VO and approved caption wording/timing. Match gameplay changes to the narration. Export true 1080x1920 9:16 with a full-width 1080x1350 4:5 gameplay hero over a blurred duplicate. Use hard-pop captions only, conservative safe zones, real relevant PNG/GIF reactions, real platform branding, restrained grading, quality-preserving enhancement, and short zoom cuts that return to 1.0x. Do not add unrelated hooks, tier discussion, invented features, or engagement bait. Do not mirror text-bearing frames. Create an edit plan, asset provenance, SFX event plan, and QA report. Stop and ask when a required input or destination is missing.
