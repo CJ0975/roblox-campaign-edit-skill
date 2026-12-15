@@ -1,0 +1,70 @@
+{
+  "project": "PROJECT_NAME",
+  "duration_seconds": 33.85,
+  "sample_rate": 48000,
+  "default_peak_match_db": -4.0,
+  "lead_silence_trim_required": true,
+  "events": [
+    {
+      "name": "camera-flash-intro",
+      "source": "camera-flash-sound-effect.mp3",
+      "time": 0.0,
+      "gain_db": -1.0,
+      "duck_db": 5.0,
+      "max_seconds": null,
+      "visual_event": "white flash and zoom-out first frame"
+    },
+    {
+      "name": "transition-whoosh-1",
+      "source": "whoosh.mp3",
+      "time": 2.43,
+      "gain_db": -2.0,
+      "duck_db": 5.0,
+      "max_seconds": null,
+      "visual_event": "slide transition first frame"
+    },
+    {
+      "name": "arrow-ding",
+      "source": "ding.mp3",
+      "time": 3.18,
+      "gain_db": -2.0,
+      "duck_db": 6.0,
+      "max_seconds": 0.60,
+      "visual_event": "tracked arrow first visible frame"
+    },
+    {
+      "name": "circle-pop",
+      "source": "pop.mp3",
+      "time": 4.72,
+      "gain_db": -2.5,
+      "duck_db": 6.0,
+      "max_seconds": 0.45,
+      "visual_event": "tracked circle first visible frame"
+    },
+    {
+      "name": "harsh-cue",
+      "source": "FAHHHH.mp3",
+      "time": 8.68,
+      "gain_db": -16.0,
+      "duck_db": 3.0,
+      "max_seconds": 1.05,
+      "visual_event": "matching reaction first visible frame"
+    },
+    {
+      "name": "outro-riser",
+      "source": "popular-riser-metallic-sound-effect.mp3",
+      "time": 30.75,
+      "gain_db": -1.5,
+      "duck_db": 3.0,
+      "max_seconds": null,
+      "end_at": "video_end",
+      "visual_event": "CTA/final line section"
+    }
+  ],
+  "rules": {
+    "normal_meme_sfx_must_remain": true,
+    "only_harsh_cue_is_strongly_attenuated": true,
+    "check_final_aac": true,
+    "do_not_use_loudnorm_to_hide_effects": true
+  }
+}
