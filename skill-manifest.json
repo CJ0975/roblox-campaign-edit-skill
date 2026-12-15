@@ -1,0 +1,75 @@
+{
+  "name": "roblox-campaign-edit",
+  "display_name": "Roblox Campaign Video Editor",
+  "version": "1.2.0",
+  "entrypoint": "SKILL.md",
+  "type": "reusable-ai-production-skill",
+  "scope": "narration-led Roblox campaign and launch videos",
+  "default_format": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16",
+    "foreground_gameplay": "1080x1350 4:5 full-width",
+    "fps": 60,
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "audio_bitrate_kbps": 256
+  },
+  "locked_principles": [
+    "preserve supplied final VO",
+    "preserve approved caption wording and timing",
+    "sync SFX to actual first visible VFX frame",
+    "trim MP3 lead silence before scheduling",
+    "level-match each SFX source before event gain",
+    "use deterministic narration ducking",
+    "check final decoded AAC",
+    "preserve approved VFX",
+    "only strongly attenuate the explicitly harsh cue",
+    "riser ends exactly at video end",
+    "stop instead of inventing missing assets"
+  ],
+  "approved_reference_intro": {
+    "filename": "camera-flash-sound-effect.mp3",
+    "behavior": "only intro cue; audible onset at 0.00s with white flash/zoom-out; no generic 0.18s pop unless explicitly requested"
+  },
+  "inputs": [
+    "campaign brief and references",
+    "approved script or supplied VO",
+    "approved Whisper/caption JSON",
+    "gameplay footage",
+    "real visual assets and provenance",
+    "user-selected SFX and provenance",
+    "destination folder or repository"
+  ],
+  "outputs": [
+    "final MP4",
+    "edit-plan.json",
+    "asset-provenance.json",
+    "sfx-event-plan.json",
+    "qa-report.md"
+  ],
+  "required_quality_gates": [
+    "1080x1920 and 60fps",
+    "full decode",
+    "caption normalized-token equality",
+    "safe zones",
+    "tracked arrow and circle",
+    "VFX event presence",
+    "SFX onset timing",
+    "final AAC SFX audibility",
+    "integrated loudness and true peak",
+    "exact riser end time",
+    "destination upload verification"
+  ],
+  "tool_equivalents": [
+    "FFmpeg/FFprobe or equivalent",
+    "Python",
+    "NumPy/SciPy/SoundFile",
+    "Pillow",
+    "Whisper JSON validation",
+    "Drive/Git delivery connector"
+  ]
+}
