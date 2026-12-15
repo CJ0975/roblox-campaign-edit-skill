@@ -1,0 +1,58 @@
+{
+  "profile_name": "premium-roblox-campaign",
+  "profile_version": "1.3.0",
+  "creative": {
+    "feel": ["energetic", "clean", "readable", "campaign-focused", "restrained"],
+    "captions": "hard-pop only",
+    "reaction_assets": "real relevant PNG/GIF/image assets",
+    "mirroring": "forbidden for text-bearing footage"
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "aspect": "9:16",
+    "foreground_width": 1080,
+    "foreground_height": 1350,
+    "foreground_aspect": "4:5 full-width",
+    "foreground_y": 285,
+    "fps": 60,
+    "pixel_format": "yuv420p",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "audio_bitrate_kbps": 256
+  },
+  "safe_zones": {
+    "top_px": 288,
+    "bottom_safe_boundary_y": 1248,
+    "left_px": 48,
+    "right_px": 192,
+    "caption_y_approx": 1160
+  },
+  "audio": {
+    "voice_target_lufs": -16.0,
+    "sfx_source_peak_match_dbfs": -4.0,
+    "short_cue_duck_db": "3-6",
+    "fixed_headroom_linear": 0.90,
+    "true_peak_target_dbfs": "<= -1.5",
+    "check_final_aac": true,
+    "trim_leading_mp3_silence": true,
+    "level_match_each_clip": true,
+    "only_strongly_attenuate_explicit_harsh_cue": true
+  },
+  "intro": {
+    "default_source": "camera-flash-sound-effect.mp3",
+    "onset_seconds": 0.0,
+    "sync_to": "white flash and zoom-out first frame",
+    "only_intro_cue_by_default": true,
+    "generic_pop_at_0_18_allowed": false
+  },
+  "outro": {
+    "default_source": "popular-riser-metallic-sound-effect.mp3",
+    "end_at": "video_end",
+    "must_decode_and_verify_end": true
+  },
+  "required_outputs": ["final.mp4", "qa-report.md", "asset-provenance.json", "sfx-event-plan.json"],
+  "stop_conditions": ["missing required media", "ambiguous selected source", "caption mismatch", "failed decode", "failed final-AAC cue check", "unconfirmed destination"]
+}
