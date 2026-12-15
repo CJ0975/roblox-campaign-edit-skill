@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.0 — deterministic distribution and agent runbook
+
+- Added `AGENTS.md` with a strict agent contract and required execution order.
+- Added `INSTALL.md` with the canonical clone, initialize, preflight, edit, QA, and delivery method.
+- Added `profiles/premium-roblox-campaign.json` as the canonical premium production profile.
+- Added `templates/agent-runbook.md` with stage-by-stage checkboxes.
+- Added `scripts/init_project.py` for standard project workspace creation.
+- Added `scripts/preflight.py` for fail-fast input and intro-event validation.
+- Added `scripts/verify_package.py` for package completeness and credential scanning.
+- Updated README with the reproducible method and distribution model.
+
+## 1.2.0 — camera-flash-only intro correction
+
+- Updated the reusable skill to make the selected camera-flash source the only intro cue by default.
+- Added a regression rule prohibiting the old generic 0.18s pop unless explicitly requested.
+- Added the v15 listening fix: stronger camera-flash presence and deeper intro narration ducking.
+- Updated the Knife Rivals reference and final QA path.
+
 ## 1.1.0 — camera-flash and forward-SFX reliability update
 
 - Defaulted the approved reference intro to `camera-flash-sound-effect.mp3`.
@@ -10,13 +28,6 @@
 - Added fixed-headroom guidance to avoid a one-pass loudnorm step re-gaining short effects.
 - Added VFX preservation rules for flash/zoom, slides, tracking, reactions, green flicker/check, and CTA.
 - Added repository/destination confirmation as a delivery gate.
-
-## 1.2.0 — camera-flash-only intro correction
-
-- Updated the reusable skill to make the selected camera-flash source the only intro cue by default.
-- Added a regression rule prohibiting the old generic 0.18s pop unless explicitly requested.
-- Added the v15 listening fix: stronger camera-flash presence and deeper intro narration ducking.
-- Updated the Knife Rivals reference and final QA path.
 
 ## 1.0.0
 
