@@ -1,7 +1,7 @@
 ---
 name: roblox-campaign-edit
 display_name: Roblox Campaign Video Editor
-version: 1.2.0
+version: 1.3.0
 purpose: Produce narration-led Roblox campaign videos with a consistent social-ad design language, preserved approved speech/captions, tracked overlays, synchronized VFX/SFX, and delivery-grade QA.
 activation: Use when an AI agent is asked to edit, revise, or QA a Roblox campaign, launch, pre-launch, gameplay advertisement, or short-form social video.
 primary_output: H.264 MP4, 1080x1920 9:16, 60fps, AAC 48kHz stereo.
