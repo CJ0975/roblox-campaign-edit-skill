@@ -50,6 +50,10 @@ def main():
         '# Approved references\n\n'
         'Record approved reference URLs, Drive IDs, permissions, and rejected-version notes here.\n'
     )
+    (project / 'brief/draft-script.md').write_text(
+        '# Draft script\n\n'
+        'If the agent drafts from the brief and footage, return this draft to the user for editing. Do not use it as final narration until the user returns and approves the edited version.\n'
+    )
     (project / 'brief/approved-script.md').write_text(
         '# Approved script\n\n'
         'Replace this starter text with the exact script approved by the user.\n'
@@ -61,10 +65,16 @@ def main():
         'external_skill_lock': 'integrations/external-skill-lock.json',
         'external_skill_status': 'pending',
         'intake_status': 'pending',
+        'brief_inspected': False,
+        'footage_inventory_status': 'pending',
+        'campaign_requirements_extracted': False,
         'campaign_brief': 'brief/campaign-brief.md',
         'brief_references': 'brief/reference-links.md',
         'intake_form': 'intake-form.md',
         'approved_script': 'brief/approved-script.md',
+        'script_origin': 'pending',
+        'draft_script_path': 'brief/draft-script.md',
+        'user_edited_script_received': False,
         'shot_plan': 'shot-plan.csv',
         'script_approved': False,
         'voiceover_status': 'pending-approval',

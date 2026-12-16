@@ -13,8 +13,13 @@ Complete this before editing.
 - Target duration before pitch/speed adjustment:
 - Final delivery destination:
 
-## Speech
+## Speech and script collaboration
 
+- Script origin: user-supplied final / agent draft then user-edited / other:
+- Brief/footage/requirements inspected before draft: yes/no
+- Agent draft returned to user for editing: yes/no/not applicable
+- User-edited script received: yes/no/not applicable
+- Exact approved script version/path:
 - Approved script/transcript:
 - Final VO files and order:
 - VO approved by user: yes/no

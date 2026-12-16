@@ -52,6 +52,10 @@ my-roblox-campaign/
 ├── asset-research-log.csv
 ├── qa-report.md
 ├── brief/
+│   ├── campaign-brief.md
+│   ├── reference-links.md
+│   ├── draft-script.md
+│   └── approved-script.md
 ├── footage/
 ├── voiceover/
 ├── captions/
@@ -74,7 +78,7 @@ The AI agent must ask for and record the campaign brief before touching the time
 - desired reaction pictures, overlays, logos, and SFX;
 - final delivery destination.
 
-If the user has not supplied a final script/VO, the agent may draft a script, but must get approval before creating the final VO or editing. The video is not allowed to proceed on an unapproved narration draft.
+If the user has not supplied a final script/VO, the agent must inspect the brief, footage, campaign instructions, and references, extract the requirements, draft a script, return it to the user for editing, wait for the edited version, and get approval before creating final VO or editing. The video is not allowed to proceed on an unapproved narration draft. The exact sequence is documented in `docs/workflow-from-brief-to-edit.md`.
 
 ## 5. Search and source real assets
 

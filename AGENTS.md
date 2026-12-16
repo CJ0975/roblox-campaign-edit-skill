@@ -8,24 +8,26 @@ Do not start editing until the intake is complete. The agent must have the campa
 
 ## Required order
 
-1. Read `AGENTS.md`, `SKILL.md`, `INSTALL.md`, `docs/intake-before-editing.md`, and `integrations/README.md`.
+1. Read `AGENTS.md`, `SKILL.md`, `INSTALL.md`, `docs/intake-before-editing.md`, `docs/workflow-from-brief-to-edit.md`, and `integrations/README.md`.
 2. Run `python scripts/verify_package.py` and `python scripts/verify_external_skill_lock.py`.
 3. Check the stage-specific external runtimes against `integrations/external-skill-lock.json`; use `python scripts/bootstrap_external_skills.py` when exact repositories are needed; do not claim a tool was run when it is unavailable.
 4. Initialize a project with `python scripts/init_project.py` or use an existing project workspace.
-5. Ask the intake questions and record them in `project-config.json` and the intake form.
-6. Receive or create an approved script. If a new script is drafted, get approval before making VO or editing.
-7. Receive the final VO and approved caption/Whisper files before visual editing.
-8. Inventory gameplay and references.
-9. Search for and approve accurate real picture/GIF overlays and SFX; record every source.
-10. Fill `shot-plan.csv`, `sfx-event-plan.json`, `visual-audio-event-map.csv`, `asset-provenance.json`, and `asset-research-log.csv`.
-11. Set the recorded intake/status fields only after the user has approved the brief, script, final VO, captions, selected assets, CTA/date, and destination.
-12. Run `python scripts/preflight.py --config project-config.json`.
-13. Run `python scripts/check_asset_provenance.py --provenance asset-provenance.json --research-log asset-research-log.csv`.
-14. Build the visual edit from the shot plan.
-15. Build the SFX bus with lead-silence trimming and per-clip level matching.
-16. Mix with deterministic narration ducking.
-17. Run caption, visual, VFX, SFX, final-AAC, loudness, true-peak, safe-zone, and full-decode QA.
-18. Write the QA report and upload only after every gate passes.
+5. Receive the content brief, footage, campaign instructions, references, and prior corrections; inspect and inventory them before drafting.
+6. Ask the intake questions and record the extracted campaign requirements in `project-config.json` and the intake form.
+7. If the final script is not supplied, draft a script from the brief and footage, return it to the user, and wait for the user's edited version. Treat the exact user-returned version as authoritative only after approval; never edit from the agent's unapproved draft.
+8. Receive the final VO and approved caption/Whisper files before visual editing.
+9. Inventory gameplay and references, then map the approved speech to usable footage ranges.
+10. Search for and approve accurate real picture/GIF overlays and SFX; record every source.
+11. Fill `shot-plan.csv`, `sfx-event-plan.json`, `visual-audio-event-map.csv`, `asset-provenance.json`, and `asset-research-log.csv`.
+12. Set the recorded intake/status fields only after the user has approved the brief, script, final VO, captions, selected assets, CTA/date, and destination.
+13. Run `python scripts/preflight.py --config project-config.json`.
+14. Run `python scripts/check_asset_provenance.py --provenance asset-provenance.json --research-log asset-research-log.csv`.
+15. Build the visual edit from the shot plan.
+16. Build the SFX bus with lead-silence trimming and per-clip level matching.
+17. Mix with deterministic narration ducking.
+18. Run caption, visual, VFX, SFX, final-AAC, loudness, true-peak, safe-zone, and full-decode QA.
+19. Apply user-requested adjustments as controlled revisions, preserving approved speech/captions and unrelated decisions, then rerun applicable QA.
+20. Write the QA report and upload only after every gate passes.
 
 ## Intake is mandatory
 
@@ -44,6 +46,16 @@ Ask for and record:
 - delivery destination.
 
 Do not infer these from a vague request.
+
+## Script collaboration loop
+
+The normal interaction is: user brief and footage → agent extracts requirements and drafts a script → user edits the draft → user returns the edited script → agent treats that returned script as locked after approval → final VO/captions arrive → editing begins. The agent must wait between these stages.
+
+- Inspect the brief, footage, references, campaign instructions, claims, CTA/date, and prior corrections before drafting.
+- A draft script is for user review only. It is not approved narration, VO, captions, or permission to start the edit.
+- Preserve the exact wording the user returns. Do not silently restore the agent's earlier wording or add claims.
+- If the user supplies a final script at the start, confirm approval and skip only the draft-review loop.
+- If the user requests a correction after editing, make a controlled revision and preserve the approved script/VO/captions unless the user explicitly changes them.
 
 ## Real picture and overlay rules
 

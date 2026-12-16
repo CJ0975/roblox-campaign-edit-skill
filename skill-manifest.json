@@ -31,6 +31,8 @@
     "riser ends exactly at video end",
     "stop instead of inventing missing assets",
     "require campaign brief and approved VO before editing",
+    "inspect brief and footage before drafting",
+    "return agent drafts for user editing and use the exact approved user version",
     "use real picture/GIF/PNG overlays instead of emoji substitutes",
     "record provenance and semantic match for every asset",
     "require camera-flash intro and metallic-riser outro when the profile calls for them"

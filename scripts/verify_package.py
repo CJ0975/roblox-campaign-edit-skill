@@ -21,6 +21,7 @@ REQUIRED = [
     'docs/meme-and-overlay-sourcing.md',
     'docs/sfx-sourcing-and-semantic-matching.md',
     'docs/approved-source-catalog.md',
+    'docs/workflow-from-brief-to-edit.md',
     'integrations/README.md',
     'integrations/THIRD-PARTY-NOTICES.md',
     'integrations/external-skill-lock.json',

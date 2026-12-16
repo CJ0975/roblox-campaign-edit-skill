@@ -34,9 +34,13 @@ A skill cannot honestly guarantee identical output when source footage, speech, 
 4. Record asset provenance in `asset-provenance.json`. For Drive assets, record the file ID and exact filename. For web assets, record the source page URL.
 5. If a source is missing or two assets are plausible, ask the user before building.
 
+### Script collaboration gate
+
+When the user has supplied a brief and footage but not a final script, inspect both before writing. Extract factual claims, feature order, CTA/date, forbidden topics, tone, duration, and which footage supports each claim. Draft the script and return it to the user for editing. Wait for the user's edited version. Preserve the exact user-returned wording and treat it as locked only after the user confirms approval. Do not create final VO, captions, or an edit from the agent's unapproved draft. If the user supplied a final script at the start, confirm approval and skip only this draft-review loop.
+
 ### Phase B — speech and plan
 
-6. Preserve the supplied final VO. Concatenate parts in the approved order.
+6. Preserve the supplied final script and VO. If the user edited the agent's draft, the returned user version is authoritative; do not silently restore earlier wording. Concatenate VO parts in the approved order.
 7. Remove dead air only. Do not rewrite, clone, regenerate, or add spoken content.
 8. Load the approved caption JSON. Validate normalized token equality against the approved Whisper word JSON before rendering.
 9. Create `edit-plan.json` with output time, source clip/time range, narration purpose, crop/scale, overlay, VFX, SFX, transition, mirroring decision, and safe-zone notes.

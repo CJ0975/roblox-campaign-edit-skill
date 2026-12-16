@@ -24,7 +24,8 @@ https://github.com/CJ0975/roblox-campaign-edit-skill
 - `INSTALL.md` — standard installation, intake, sourcing, editing, QA, and delivery method.
 - `skill-manifest.json` — machine-readable profile and quality gates.
 - `profiles/premium-roblox-campaign.json` — canonical premium output profile.
-- `docs/intake-before-editing.md` — required questions and stop conditions.
+- `docs/intake-before-editing.md` — required questions, script-approval loop, and stop conditions.
+- `docs/workflow-from-brief-to-edit.md` — exact brief → footage/requirements extraction → draft → user-edited script → final VO/captions → edit → adjustment → QA sequence.
 - `docs/meme-and-overlay-sourcing.md` — online search method for accurate real reactions/pictures/GIFs/branding.
 - `docs/sfx-sourcing-and-semantic-matching.md` — SFX discovery, source hierarchy, and event matching.
 - `docs/approved-source-catalog.md` and `templates/source-catalog.json` — resolved current Drive library links/IDs, exact MyInstants reference pages, rights notes, and semantic event mapping.

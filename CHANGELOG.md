@@ -9,6 +9,7 @@
 - Expanded the tools/skills section and correction prompts so the external workflow is explicit rather than implied.
 - Bumped the machine-readable manifest, skill frontmatter, and premium profile to 1.5.0.
 - Added the resolved source catalog with both current Google Drive library links/IDs, Drive-first priority, exact reference MyInstants page URLs, rights notes, and semantic event mapping.
+- Added the explicit brief-to-footage-to-script-draft-to-user-edit-to-final-VO/captions-to-edit collaboration loop, state fields, draft-script starter, and controlled adjustment procedure.
 
 ## 1.4.0 — mandatory intake, sourcing, provenance, and semantic event gates
 
