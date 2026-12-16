@@ -1,7 +1,7 @@
 ---
 name: roblox-campaign-edit
 display_name: Roblox Campaign Video Editor
-version: 1.3.0
+version: 1.4.0
 purpose: Produce narration-led Roblox campaign videos with a consistent social-ad design language, preserved approved speech/captions, tracked overlays, synchronized VFX/SFX, and delivery-grade QA.
 activation: Use when an AI agent is asked to edit, revise, or QA a Roblox campaign, launch, pre-launch, gameplay advertisement, or short-form social video.
 primary_output: H.264 MP4, 1080x1920 9:16, 60fps, AAC 48kHz stereo.
@@ -443,3 +443,71 @@ When the user asks for a different source:
 - Latest checked metrics: approximately -16.9 LUFS integrated and -2.3 dBFS true peak.
 - Latest Drive revision: `Knife-Rivals-prelaunch-revision-v15-camera-flash-only-intro.mp4`.
 - Reference QA: `/home/user/roblox-refs/edit-v15-camera-flash-only-intro/QA-report-v15.md`.
+
+## 15. Mandatory intake and approval gate
+
+Before any timeline edit, the agent must receive and record:
+
+- campaign brief, game, objective, audience, platform, and references;
+- rejected versions and reasons;
+- approved script or final VO files and order;
+- approved caption and Whisper timing files;
+- target duration before pitch/speed adjustment;
+- CTA, date, claims, forbidden topics, and delivery destination;
+- gameplay footage/source ranges;
+- selected intro/outro sources;
+- reaction pictures, overlays, logos, and SFX requirements.
+
+If a new script is requested, draft it and get approval before creating final VO or editing. If the final VO is missing, editing is blocked. Do not let an agent silently use an old VO because it is available.
+
+The intake answers belong in `project-config.json`, `intake-form.md`, and the provenance records. `voiceover_status` must be `approved` before preflight can pass.
+
+## 16. Real meme and overlay sourcing
+
+The visual result must use accurate real picture/GIF/PNG overlays, not emoji-only substitutes. Use the image-search tool to discover candidates, then open the original source page and record provenance. Search exact emotion + format, for example:
+
+- `confused monkey puppet reaction transparent PNG`;
+- `SpongeBob disappointed reaction transparent GIF`;
+- `shouting man reaction transparent PNG`;
+- `shocked Pikachu transparent PNG`;
+- `Discord official brand assets`.
+
+Preferred discovery sources include user-provided assets, Know Your Meme for exact meme identification, Tenor/GIPHY for GIF discovery, transparent-PNG sources after checking usage terms, and official brand pages/Brandfetch for platform branding. Search thumbnails are not provenance. Do not screenshot a result and do not use a generic reaction because it is convenient.
+
+Every asset must have:
+
+- exact filename;
+- source page URL or Drive ID;
+- usage/license note;
+- semantic event and narration reason;
+- intended output position/duration;
+- approval status.
+
+`check_asset_provenance.py` must pass. Emoji types are rejected unless the user explicitly requested emojis.
+
+## 17. SFX sourcing and semantic matching
+
+Choose effects by meaning, not by availability. Search exact event + sound, then inspect the original page and record it. Useful discovery queries include `camera flash sound effect mp3`, `transition whoosh sound effect mp3`, `BRUH reaction sound effect mp3`, `SpongeBob disappointed sound effect mp3`, `VINE BOOM sound effect mp3`, `check mark success sound effect mp3`, and `metallic riser sound effect mp3`.
+
+Use user-provided Drive sources first. MyInstants or other discovery sources may be used only when permitted and provenance is recorded. The event map must explicitly connect picture/VFX and SFX:
+
+- white flash/zoom → camera-flash source, not generic pop;
+- slide → whoosh;
+- arrow → ding;
+- circle → pop;
+- accurate reaction picture → matching meme SFX;
+- green flicker/check → check cue;
+- Pikachu/shock → VINE BOOM;
+- final CTA → metallic riser ending at video end.
+
+Lead-trim, level-match, duck narration, and verify in decoded final AAC. Do not claim accuracy from a waveform-only check.
+
+## 18. Non-optional intro/outro
+
+When the campaign profile calls for the Knife Rivals treatment:
+
+- camera-flash intro begins at 0.00s with the visual flash/zoom;
+- the camera-flash cue is the only intro effect by default;
+- the metallic riser is present under the CTA/closing line;
+- the riser ends exactly on the last video frame;
+- preflight fails when either source is unconfirmed or absent.

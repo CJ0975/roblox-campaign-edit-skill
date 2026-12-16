@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0 — mandatory intake, sourcing, provenance, and semantic event gates
+
+- Added a hard campaign-intake gate for the brief, references, approved script, final VO, captions/Whisper timing, CTA/date, selected assets, and delivery destination.
+- Added exact online search guidance for real memes, reactions, transparent PNG/GIF overlays, logos, and semantic SFX.
+- Added original-source inspection, usage/licensing review, and provenance requirements.
+- Rejected emoji-only substitutions and unresolved template provenance in the package checks.
+- Added visual/audio event-map validation and semantic visual/SFX pairing requirements.
+- Enforced the camera-flash intro at 0.00s and metallic-riser outro ending at `video_end`.
+- Made `preflight.py` invoke strict asset provenance checks and fail on incomplete starter files, missing sources, unchecked intake, or unresolved event plans.
+- Bumped the machine-readable manifest and premium profile to 1.4.0.
+
 ## 1.3.0 — deterministic distribution and agent runbook
 
 - Added `AGENTS.md` with a strict agent contract and required execution order.

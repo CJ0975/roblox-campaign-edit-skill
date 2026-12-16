@@ -1,0 +1,7 @@
+event_id,visual_event,first_visible_time,visual_asset,overlay_position,sfx_source,sfx_onset_time,source_lead_trim_seconds,gain_db,duck_db,semantic_match,provenance_recorded,final_aac_checked
+intro,white flash and zoom-out,0.00,camera flash/zoom,full frame,intro_camera_flash,0.00,0.000,-1.0,5.0,flash matches flash,yes,no
+slide-1,slide transition,2.43,gameplay slide,full frame,transition_whoosh,2.43,0.000,-2.0,5.0,whoosh matches slide,yes,no
+arrow,tracked throw target,3.18,real arrow PNG,tracked tip,arrow_ding,3.18,0.000,-2.0,6.0,ding matches arrow,yes,no
+circle,tracked target circle,4.72,real circle PNG,tracked target,circle_pop,4.72,0.000,-2.5,6.0,pop marks circle,yes,no
+reaction,matching meme picture,8.68,real PNG/GIF,central safe band,harsh_reaction,8.68,0.000,-16.0,3.0,picture and sound share meaning,yes,no
+outro,CTA and final line,30.75,Discord/CTA,central safe band,outro_metallic_riser,30.75,0.000,-1.5,3.0,riser supports closing,yes,no

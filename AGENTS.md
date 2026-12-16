@@ -2,40 +2,82 @@
 
 Read this file and `SKILL.md` before editing any Roblox campaign video.
 
+## The most important rule
+
+Do not start editing until the intake is complete. The agent must have the campaign brief, approved script/voiceover, approved captions, gameplay, selected intro/outro sources, CTA/date rules, and delivery destination. If any of these are missing or ambiguous, ask the user and stop.
+
 ## Required order
 
-1. Read `SKILL.md` completely enough to understand the locked rules.
-2. Read `INSTALL.md` and the project runbook.
-3. Run `python scripts/verify_package.py`.
-4. Initialize a project with `python scripts/init_project.py` or use an existing project workspace.
-5. Put the approved VO, captions, gameplay, and selected assets in the project workspace.
-6. Fill `project-config.json`, `shot-plan.csv`, `sfx-event-plan.json`, and `asset-provenance.json`.
-7. Run `python scripts/preflight.py --config project-config.json`.
-8. Build the visual edit from the shot plan.
-9. Build the SFX bus with lead-silence trimming and per-clip level matching.
-10. Mix with deterministic narration ducking.
-11. Run caption, visual, VFX, SFX, final-AAC, loudness, true-peak, and full-decode QA.
-12. Write the QA report and upload only after every gate passes.
+1. Read `AGENTS.md`, `SKILL.md`, `INSTALL.md`, and `docs/intake-before-editing.md`.
+2. Run `python scripts/verify_package.py`.
+3. Initialize a project with `python scripts/init_project.py` or use an existing project workspace.
+4. Ask the intake questions and record them in `project-config.json` and the intake form.
+5. Receive or create an approved script. If a new script is drafted, get approval before making VO or editing.
+6. Receive the final VO and approved caption/Whisper files before visual editing.
+7. Inventory gameplay and references.
+8. Search for and approve accurate real picture/GIF overlays and SFX; record every source.
+9. Fill `shot-plan.csv`, `sfx-event-plan.json`, `visual-audio-event-map.csv`, `asset-provenance.json`, and `asset-research-log.csv`.
+10. Set the recorded intake/status fields only after the user has approved the brief, script, final VO, captions, selected assets, CTA/date, and destination.
+11. Run `python scripts/preflight.py --config project-config.json`.
+12. Run `python scripts/check_asset_provenance.py --provenance asset-provenance.json --research-log asset-research-log.csv`.
+13. Build the visual edit from the shot plan.
+14. Build the SFX bus with lead-silence trimming and per-clip level matching.
+15. Mix with deterministic narration ducking.
+16. Run caption, visual, VFX, SFX, final-AAC, loudness, true-peak, safe-zone, and full-decode QA.
+17. Write the QA report and upload only after every gate passes.
 
-## Locked behavior
+## Intake is mandatory
+
+Ask for and record:
+
+- campaign brief and references;
+- exact game/campaign objective and audience/platform;
+- approved script or final VO;
+- voiceover parts and order;
+- approved captions/Whisper timing;
+- target duration before pitch/speed adjustment;
+- CTA/date/claims and forbidden topics;
+- gameplay footage/source ranges;
+- selected intro and outro sources;
+- desired reaction pictures, overlays, logos, and SFX;
+- delivery destination.
+
+Do not infer these from a vague request.
+
+## Real picture and overlay rules
+
+- Use real relevant PNGs, GIFs, photos, transparent reactions, and official brand assets.
+- Emojis are forbidden as substitutes unless the user explicitly requests emojis.
+- Search for the exact emotion/reaction and format, inspect the original source page, and record the source URL/Drive ID.
+- Never use a generic reaction merely because it is easy to find.
+- Never generate fake reaction cards when real picture overlays are required.
+- Never let a picture cover tracked arrow/circle cues or important gameplay.
+
+## Audio and intro/outro rules
+
+- Match each SFX semantically to the visual event; a flash gets a camera-flash source, not a generic pop.
+- Trim source lead silence, level-match each effect, and check the final AAC.
+- When `camera-flash-sound-effect.mp3` is selected, it is the only intro cue by default. Do not re-add the old generic 0.18s pop unless explicitly requested.
+- Use the user-selected metallic riser for the outro and make its audible end equal the final frame.
+- Keep normal meme and essential SFX. Strongly attenuate only the explicitly harsh cue.
+
+## Locked visual behavior
 
 - Preserve the supplied final VO and approved caption wording/timing.
 - Use full-width 4:5 gameplay inside 1080x1920 9:16.
-- Use real relevant visual assets and record provenance.
 - Sync each SFX to the first visible frame of its VFX/event after trimming source lead silence.
-- When `camera-flash-sound-effect.mp3` is selected, it is the only intro cue by default. Do not re-add the old generic 0.18s pop unless the user explicitly asks for a second impact.
-- Keep normal meme and essential SFX. Strongly attenuate only the explicitly harsh cue.
-- Verify the decoded final AAC; an intermediate waveform is not proof of audibility.
-- Keep the metallic riser inside the exact video duration.
-- Stop and ask when a required input, source, or destination is missing or ambiguous.
+- Track arrows/circles in output coordinates.
+- Preserve purposeful flash/zoom, slides, reactions, green flicker/check, and CTA VFX.
+- Do not mirror text-bearing footage.
+- Do not use decorative untracked coordinates.
 
 ## Forbidden shortcuts
 
-- Do not rewrite or generate replacement narration.
+- Do not rewrite or generate replacement narration without approval.
+- Do not edit before the brief and VO are received.
 - Do not invent captions or claims.
 - Do not use generic gameplay that does not illustrate the narration.
-- Do not mirror text-bearing footage.
-- Do not use decorative untracked arrow/circle coordinates.
-- Do not let reactions cover tracked cues or important gameplay.
+- Do not use emoji-only overlays.
+- Do not use generic SFX when an exact semantic source is required.
 - Do not call a render final before QA.
 - Do not store credentials in the repository.

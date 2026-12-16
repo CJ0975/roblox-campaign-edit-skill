@@ -1,0 +1,2 @@
+asset_id,role,search_query,asset_filename,asset_type,source_page_url_or_drive_id,license_or_usage_note,visual_or_audio_event,why_this_asset_matches,approved,downloaded_path
+example-reaction,reaction,"exact emotion + transparent PNG/GIF",example.png,PNG,SOURCE_URL_OR_ID,verify usage terms,matching event,semantically matches narration,no,assets/example.png

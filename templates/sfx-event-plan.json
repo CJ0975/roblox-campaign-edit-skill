@@ -7,58 +7,65 @@
   "events": [
     {
       "name": "camera-flash-intro",
-      "source": "camera-flash-sound-effect.mp3",
+      "source": "intro_camera_flash",
       "time": 0.0,
       "gain_db": -1.0,
       "duck_db": 5.0,
       "max_seconds": null,
-      "visual_event": "white flash and zoom-out first frame"
+      "visual_event": "white flash and zoom-out first frame",
+      "semantic_match": "camera-flash sound matches the visible flash"
     },
     {
       "name": "transition-whoosh-1",
-      "source": "whoosh.mp3",
+      "source": "transition_whoosh",
       "time": 2.43,
       "gain_db": -2.0,
       "duck_db": 5.0,
       "max_seconds": null,
-      "visual_event": "slide transition first frame"
+      "visual_event": "slide transition first frame",
+      "semantic_match": "whoosh matches the slide"
     },
     {
       "name": "arrow-ding",
-      "source": "ding.mp3",
+      "source": "arrow_ding",
       "time": 3.18,
       "gain_db": -2.0,
       "duck_db": 6.0,
       "max_seconds": 0.60,
-      "visual_event": "tracked arrow first visible frame"
+      "visual_event": "tracked arrow first visible frame",
+      "semantic_match": "ding confirms the tracked target"
     },
     {
       "name": "circle-pop",
-      "source": "pop.mp3",
+      "source": "circle_pop",
       "time": 4.72,
       "gain_db": -2.5,
       "duck_db": 6.0,
       "max_seconds": 0.45,
-      "visual_event": "tracked circle first visible frame"
+      "visual_event": "tracked circle first visible frame",
+      "semantic_match": "pop marks the tracked circle"
     },
     {
       "name": "harsh-cue",
-      "source": "FAHHHH.mp3",
+      "source": "harsh_reaction",
       "time": 8.68,
       "gain_db": -16.0,
       "duck_db": 3.0,
       "max_seconds": 1.05,
-      "visual_event": "matching reaction first visible frame"
+      "visual_event": "matching reaction first visible frame",
+      "semantic_match": "reaction sound matches the real reaction picture",
+      "attenuation_exception": true
     },
     {
       "name": "outro-riser",
-      "source": "popular-riser-metallic-sound-effect.mp3",
+      "source": "outro_metallic_riser",
       "time": 30.75,
       "gain_db": -1.5,
       "duck_db": 3.0,
       "max_seconds": null,
       "end_at": "video_end",
-      "visual_event": "CTA/final line section"
+      "visual_event": "CTA/final line section",
+      "semantic_match": "metallic riser supports the closing and ends at video_end"
     }
   ],
   "rules": {

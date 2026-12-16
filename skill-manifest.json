@@ -1,7 +1,7 @@
 {
   "name": "roblox-campaign-edit",
   "display_name": "Roblox Campaign Video Editor",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "entrypoint": "SKILL.md",
   "type": "reusable-ai-production-skill",
   "scope": "narration-led Roblox campaign and launch videos",
@@ -29,7 +29,11 @@
     "preserve approved VFX",
     "only strongly attenuate the explicitly harsh cue",
     "riser ends exactly at video end",
-    "stop instead of inventing missing assets"
+    "stop instead of inventing missing assets",
+    "require campaign brief and approved VO before editing",
+    "use real picture/GIF/PNG overlays instead of emoji substitutes",
+    "record provenance and semantic match for every asset",
+    "require camera-flash intro and metallic-riser outro when the profile calls for them"
   ],
   "approved_reference_intro": {
     "filename": "camera-flash-sound-effect.mp3",
@@ -42,7 +46,10 @@
     "gameplay footage",
     "real visual assets and provenance",
     "user-selected SFX and provenance",
-    "destination folder or repository"
+    "destination folder or repository",
+    "completed intake form",
+    "visual/audio event map",
+    "asset research log"
   ],
   "outputs": [
     "final MP4",
@@ -62,7 +69,12 @@
     "final AAC SFX audibility",
     "integrated loudness and true peak",
     "exact riser end time",
-    "destination upload verification"
+    "destination upload verification",
+    "brief/VO intake approval",
+    "real overlay asset provenance",
+    "semantic visual/SFX event map",
+    "camera-flash intro presence",
+    "metallic riser presence and exact end"
   ],
   "tool_equivalents": [
     "FFmpeg/FFprobe or equivalent",
@@ -71,5 +83,27 @@
     "Pillow",
     "Whisper JSON validation",
     "Drive/Git delivery connector"
-  ]
+  ],
+  "distribution": {
+    "agent_entrypoint": "AGENTS.md",
+    "skill_entrypoint": "SKILL.md",
+    "installation_guide": "INSTALL.md",
+    "premium_profile": "profiles/premium-roblox-campaign.json",
+    "preflight": "scripts/preflight.py",
+    "package_verifier": "scripts/verify_package.py",
+    "asset_provenance_checker": "scripts/check_asset_provenance.py",
+    "canonical_method": [
+      "verify",
+      "init",
+      "intake",
+      "approve script/VO",
+      "research assets",
+      "plan",
+      "preflight",
+      "edit",
+      "mix",
+      "qa",
+      "deliver"
+    ]
+  }
 }

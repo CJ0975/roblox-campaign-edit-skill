@@ -10,7 +10,7 @@ cd roblox-campaign-edit-skill
 python scripts/verify_package.py
 ```
 
-If the AI platform supports native skills, register `SKILL.md` as the skill entrypoint and expose the repository scripts as local tools. If it does not support native skills, tell the agent to read `AGENTS.md` and `SKILL.md` before starting and give it access to the cloned folder.
+If the AI platform supports native skills, register `SKILL.md` as the skill entrypoint and expose the repository scripts as local tools. The agent must also read `AGENTS.md`. If the platform does not support native skills, give the agent access to this cloned folder and explicitly tell it to read both files before starting.
 
 Do not put a GitHub token in prompts, files, URLs, or the repository.
 
@@ -27,10 +27,15 @@ The initializer creates:
 ```text
 my-roblox-campaign/
 ├── project-config.json
+├── intake-form.md
+├── agent-runbook.md
 ├── shot-plan.csv
 ├── sfx-event-plan.json
+├── visual-audio-event-map.csv
 ├── asset-provenance.json
+├── asset-research-log.csv
 ├── qa-report.md
+├── brief/
 ├── footage/
 ├── voiceover/
 ├── captions/
@@ -39,53 +44,95 @@ my-roblox-campaign/
 └── output/
 ```
 
-Copy only approved project media into those folders. Do not copy secrets.
+## 3. Mandatory intake before editing
 
-## 3. Fill the input contract
+The AI agent must ask for and record the campaign brief before touching the timeline:
 
-Before editing, set these fields in `project-config.json`:
+- campaign objective, game, audience, platform, and references;
+- approved script and final VO files/order;
+- approved caption/Whisper files;
+- target duration before pitch/speed adjustment;
+- CTA, date, claims, and forbidden topics;
+- gameplay footage/source ranges;
+- selected intro and outro files;
+- desired reaction pictures, overlays, logos, and SFX;
+- final delivery destination.
 
-- campaign/project name;
-- duration and sample rate;
-- visual master or source video;
-- supplied voice file;
-- approved caption JSON;
-- approved Whisper JSON;
-- selected camera-flash intro source;
-- selected metallic outro riser;
-- event-plan path;
-- final output path.
+If the user has not supplied a final script/VO, the agent may draft a script, but must get approval before creating the final VO or editing. The video is not allowed to proceed on an unapproved narration draft.
 
-Replace every placeholder. Record Drive IDs or source URLs in `asset-provenance.json`.
+## 4. Search and source real assets
 
-## 4. Run preflight
+For picture overlays, search the exact emotion and format, for example:
+
+- `confused monkey puppet reaction transparent PNG`
+- `SpongeBob disappointed reaction transparent GIF`
+- `shouting man reaction transparent PNG`
+- `shocked Pikachu transparent PNG`
+- `Discord official brand assets`
+
+Use image search for discovery, open the original source page, inspect the full asset, and record its URL/license in `asset-research-log.csv` and `asset-provenance.json`. Do not use emojis as a substitute for a requested picture/GIF.
+
+For SFX, search semantically, for example:
+
+- `camera flash sound effect mp3`
+- `transition whoosh sound effect mp3`
+- `BRUH reaction sound effect mp3`
+- `SpongeBob disappointed sound effect mp3`
+- `VINE BOOM sound effect mp3`
+- `check mark success sound effect mp3`
+- `metallic riser sound effect mp3`
+
+Prefer user-provided Drive files, then licensed/permissioned sources. Discovery sites such as MyInstants may be used only when permitted and the exact source page is recorded. A generic pop is not a camera flash.
+
+## 5. Fill the input contract
+
+Before editing, complete `project-config.json`, `intake-form.md`, `asset-provenance.json`, `asset-research-log.csv`, `shot-plan.csv`, and `visual-audio-event-map.csv`. Replace every placeholder and set the status gate only after the user has actually approved the inputs. Confirm:
+
+- `intake_status` is `complete`;
+- `script_approved` is `true`;
+- `voiceover_status` and `caption_status` are `approved`;
+- final VO, approved caption JSON, and approved Whisper/timing JSON exist and are non-empty;
+- `selected_assets_confirmed` is `true` and every selected asset has a downloaded local file;
+- camera-flash intro source and metallic riser are selected and confirmed;
+- every visual/audio asset has an original source, usage review, and semantic reason;
+- CTA, campaign date or explicit `none`, and destination are confirmed.
+
+The initializer deliberately writes `pending`/false values and starter files. Do not change those values just to make a check pass; complete the intake first.
+
+## 6. Run preflight and provenance checks
 
 ```bash
 python scripts/preflight.py --config ../projects/my-roblox-campaign/project-config.json
+python scripts/check_asset_provenance.py \
+  --provenance ../projects/my-roblox-campaign/asset-provenance.json \
+  --research-log ../projects/my-roblox-campaign/asset-research-log.csv
 ```
 
-Preflight must pass before the AI starts rendering. A failed preflight is a stop condition, not a warning to ignore.
+Both checks must pass before the AI starts rendering. A failed check is a stop condition, not a warning to ignore.
 
-## 5. Give the AI agent the canonical instruction
+## 7. Give the AI agent the canonical instruction
 
-> Work inside the supplied project workspace. Read `AGENTS.md` and `SKILL.md` from the Roblox Campaign Video Editor repository. Follow the project shot plan, event plan, and provenance files. Preserve the supplied final VO and approved caption wording/timing. Use the premium profile. Build the visual edit first, then build a lead-trimmed, level-matched SFX bus with deterministic narration ducking. When the camera-flash source is selected, make it the only intro cue unless a second impact is explicitly requested. Run every QA gate and write measured results before presenting or uploading the final MP4.
+> Work inside the supplied project workspace. Read `AGENTS.md`, `SKILL.md`, and the premium profile from the Roblox Campaign Video Editor repository. Start with intake: require the campaign brief, approved script/final VO, approved captions, gameplay, selected intro/outro, and delivery destination before editing. Search for accurate real picture/GIF overlays and semantic SFX, inspect original source pages, and record provenance. Emojis are not substitutes for picture overlays. When the camera-flash source is selected, make it the only intro cue unless a second impact is explicitly requested. Build the visual edit first, then build a lead-trimmed, level-matched SFX bus with deterministic narration ducking. Run every QA gate and write measured results before presenting or uploading the final MP4.
 
-## 6. Definition of done
+## 8. Definition of done
 
 The agent must produce:
 
 - final H.264 MP4;
-- `edit-plan.json` or completed `shot-plan.csv`;
-- completed `sfx-event-plan.json`;
-- completed `asset-provenance.json`;
+- approved campaign brief/intake record;
+- approved script and final VO record;
+- completed shot plan;
+- completed visual/audio event map;
+- completed SFX event plan;
+- completed asset provenance and research log;
 - `qa-report.md`;
 - no unresolved placeholders;
-- no missing required assets;
-- final AAC cue checks;
-- full decode pass;
+- real picture/overlay assets rather than emoji substitutions;
+- camera-flash intro and exact-end metallic riser;
+- final AAC cue checks and full decode pass;
 - verified upload link if delivery was requested.
 
-## 7. Updating the skill
+## 9. Updating the skill
 
 Pull the latest repository before starting a new campaign:
 

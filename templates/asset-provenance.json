@@ -2,24 +2,39 @@
   "project": "PROJECT_NAME",
   "assets": [
     {
+      "asset_id": "intro-camera-flash",
       "local_name": "camera-flash-sound-effect.mp3",
+      "local_path": "assets/camera-flash-sound-effect.mp3",
       "type": "audio",
       "source_url_or_drive_id": "SOURCE_ID_OR_URL",
       "usage": "intro flash/zoom-out",
-      "lead_silence_trimmed": true
+      "semantic_match": "camera-flash sound starts with the white flash at 0.00s",
+      "usage_rights_review": "record the Drive permission or source license",
+      "approved": false,
+      "lead_silence_trimmed": false
     },
     {
+      "asset_id": "outro-metallic-riser",
       "local_name": "popular-riser-metallic-sound-effect.mp3",
+      "local_path": "assets/popular-riser-metallic-sound-effect.mp3",
       "type": "audio",
       "source_url_or_drive_id": "SOURCE_ID_OR_URL",
-      "usage": "outro CTA riser",
-      "lead_silence_trimmed": true
+      "usage": "outro CTA riser ending at video_end",
+      "semantic_match": "metallic riser supports the final CTA and ends on the last frame",
+      "usage_rights_review": "record the Drive permission or source license",
+      "approved": false,
+      "lead_silence_trimmed": false
     },
     {
+      "asset_id": "reaction-or-logo",
       "local_name": "reaction-or-logo.png",
+      "local_path": "assets/reaction-or-logo.png",
       "type": "visual",
       "source_url_or_drive_id": "SOURCE_ID_OR_URL",
-      "usage": "relevant reaction or branding",
+      "usage": "relevant reaction or branding overlay",
+      "semantic_match": "the real picture/GIF or logo matches the narration event",
+      "usage_rights_review": "record the source license or permission",
+      "approved": false,
       "text_free_for_mirroring": false
     }
   ]

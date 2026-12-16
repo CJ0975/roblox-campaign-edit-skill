@@ -13,19 +13,25 @@ https://github.com/CJ0975/roblox-campaign-edit-skill
 3. Read `INSTALL.md` — the canonical installation and usage method.
 4. Run `python scripts/verify_package.py`.
 5. Initialize each campaign with `python scripts/init_project.py`.
-6. Run `python scripts/preflight.py` before rendering.
+6. Complete intake and approve the script/final VO.
+7. Research real picture/SFX assets and record provenance.
+8. Run `preflight.py` and `check_asset_provenance.py` before rendering.
 
 ## Package contents
 
-- `AGENTS.md` — exact instructions for an AI coding/editing agent.
+- `AGENTS.md` — exact instructions for an AI editing agent, including the mandatory intake gate.
 - `SKILL.md` — workflow, design taste, style, format, build rules, VFX/SFX sync, corrections, tools, regressions, and prompts.
-- `INSTALL.md` — standard installation and project method.
+- `INSTALL.md` — standard installation, intake, sourcing, editing, QA, and delivery method.
 - `skill-manifest.json` — machine-readable profile and quality gates.
 - `profiles/premium-roblox-campaign.json` — canonical premium output profile.
+- `docs/intake-before-editing.md` — required questions and stop conditions.
+- `docs/meme-and-overlay-sourcing.md` — online search method for accurate real reactions/pictures/GIFs/branding.
+- `docs/sfx-sourcing-and-semantic-matching.md` — SFX discovery, source hierarchy, and event matching.
 - `prompts/` — focused production, VFX, tracking, audio, camera-flash, riser, recovery, and QA prompts.
-- `templates/` — project config, shot plan, SFX event plan, provenance, QA report, and agent runbook.
+- `templates/` — intake form, project config/status gate, shot plan, SFX event plan, visual/audio event map, provenance, asset research, QA report, and agent runbook.
 - `scripts/init_project.py` — creates the standard campaign workspace.
-- `scripts/preflight.py` — fails fast on missing inputs, placeholders, ambiguous intro pop, and incomplete event plans.
+- `scripts/preflight.py` — blocks editing when brief/VO/assets/intro/outro/event maps are missing or ambiguous.
+- `scripts/check_asset_provenance.py` — rejects missing provenance and emoji-only visual substitutions.
 - `scripts/verify_package.py` — validates package completeness, JSON, and credential safety.
 - `scripts/build_sfx_bus.py` — trims lead silence, level-matches sources, schedules SFX, stretches the riser, and emits deterministic ducking.
 - `scripts/mix_audio.py` — combines normalized VO and SFX using the duck envelope with fixed headroom.
@@ -38,40 +44,39 @@ https://github.com/CJ0975/roblox-campaign-edit-skill
 
 ## Canonical method
 
-The same method should be used for every campaign:
+Every campaign follows the same sequence:
 
 ```text
-read AGENTS.md and SKILL.md
-→ initialize project
-→ inventory and record assets
-→ complete shot plan and event plan
+read agent contract
+→ initialize workspace
+→ collect campaign brief
+→ receive/approve script and final VO
+→ receive approved captions
+→ research real picture/SFX assets
+→ record provenance and semantic event map
 → preflight
 → edit visuals
 → build lead-trimmed, level-matched SFX bus
 → deterministic narration ducking
-→ encode and decode final AAC
+→ encode/decode final AAC
 → visual/VFX/caption/SFX/decode QA
-→ upload only after every gate passes
+→ deliver only after every gate passes
 ```
 
-## Premium profile highlights
+## Critical creative rules
 
-- 1080x1920 9:16, 60fps H.264/yuv420p.
-- Full-width 1080x1350 4:5 gameplay over a subdued blurred duplicate.
-- Supplied VO and approved captions remain locked.
-- Captions are hard-pop only.
-- Real relevant reactions and branding with provenance.
-- Tracked arrow/circle in output coordinates.
-- Camera-flash intro starts at 0.00s and is the only intro cue by default.
-- No generic 0.18s intro pop unless explicitly requested.
-- SFX sources are lead-trimmed and level-matched before gains.
-- Narration is deterministically ducked around effects.
-- Final AAC is checked for practical cue audibility.
-- Only the explicitly harsh cue is strongly attenuated.
-- Metallic riser ends exactly at the video end.
+- The agent must ask for the campaign brief and final VO before editing.
+- An unapproved script or draft VO cannot be used for the final edit.
+- Real relevant PNG/GIF/picture overlays are required; emojis are not substitutes.
+- Search thumbnails are discovery only; inspect and record the original source page.
+- Match each picture and SFX to the narration/event semantically.
+- A camera flash gets the camera-flash source, not a generic pop.
+- The camera-flash intro is present at 0.00s and is the only intro cue by default.
+- The metallic riser is present under the outro and ends exactly at the final frame.
+- Final AAC audibility must be checked, not inferred from a WAV waveform.
 
 ## Important limitation
 
-No AI skill can guarantee identical results when source media is missing, corrupt, unsuitable, or when an agent ignores the contract. This system is designed to make the method reproducible and fail-safe: it asks instead of guessing, preflights inputs, records provenance, and blocks delivery until objective QA passes.
+No AI skill can guarantee identical results when source media is missing, corrupt, unsuitable, or when an agent ignores the contract. This system is designed to make the method reproducible and fail-safe: it asks instead of guessing, preflights inputs, records provenance, rejects generic/emoji substitutions, and blocks delivery until objective QA passes.
 
 No access token is stored in this repository.
