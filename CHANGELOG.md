@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.0 — pinned external skill stack and reproducibility contract
+
+- Added a commit-pinned lock for Rea-video, Watch-video, Scrapling, BrowserSkill, Earshot, and Humanizer.
+- Added read-only skill/instruction snapshots and third-party license notices.
+- Added stage order, trigger policies, runtime fallbacks, and no-credential/no-claim rules for the external stack.
+- Added `scripts/verify_external_skill_lock.py` and made package verification validate the external lock.
+- Expanded the tools/skills section and correction prompts so the external workflow is explicit rather than implied.
+- Bumped the machine-readable manifest, skill frontmatter, and premium profile to 1.5.0.
+- Added the resolved source catalog with both current Google Drive library links/IDs, Drive-first priority, exact reference MyInstants page URLs, rights notes, and semantic event mapping.
+
 ## 1.4.0 — mandatory intake, sourcing, provenance, and semantic event gates
 
 - Added a hard campaign-intake gate for the brief, references, approved script, final VO, captions/Whisper timing, CTA/date, selected assets, and delivery destination.

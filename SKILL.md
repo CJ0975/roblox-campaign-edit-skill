@@ -1,7 +1,7 @@
 ---
 name: roblox-campaign-edit
 display_name: Roblox Campaign Video Editor
-version: 1.4.0
+version: 1.5.0
 purpose: Produce narration-led Roblox campaign videos with a consistent social-ad design language, preserved approved speech/captions, tracked overlays, synchronized VFX/SFX, and delivery-grade QA.
 activation: Use when an AI agent is asked to edit, revise, or QA a Roblox campaign, launch, pre-launch, gameplay advertisement, or short-form social video.
 primary_output: H.264 MP4, 1080x1920 9:16, 60fps, AAC 48kHz stereo.
@@ -382,8 +382,13 @@ When the user asks for a different source:
 - NumPy/SciPy/SoundFile: signal analysis, resampling, level matching, WAV generation.
 - Pillow: transparent asset preparation, CTA/logo composition, contact sheets and frame audits.
 - Whisper JSON references: approved wording/timing validation.
-- Humanizer: script drafting/refinement only when a script is not already locked.
+- Humanizer, pinned in `integrations/external-skill-lock.json`: script drafting/refinement only when a script is not already locked.
+- Rea-video and Watch-video, pinned in `integrations/external-skill-lock.json`: reference-video decomposition, timestamped frames, transcripts, and shot/event analysis. Follow each snapshot's trigger policy; never claim to have run a tool that was unavailable.
+- Scrapling and BrowserSkill, pinned in `integrations/external-skill-lock.json`: public source extraction and authorized original-page inspection. Use them as research tools, not as permission to bypass access controls.
+- Earshot, pinned in `integrations/external-skill-lock.json`: semantic SFX search/description/fit support. It cannot override a user-selected source or provenance record.
 - Drive/Git tools: source recovery, provenance, delivery upload, post-upload verification.
+
+The exact external repository commits, licenses, snapshots, and stage order are in `integrations/`. Run `python scripts/verify_external_skill_lock.py` before relying on the stack. If a stage-specific runtime is absent, use the documented fallback, record it, and stop if the missing tool prevents an accurate claim.
 
 ## 12. Regression warnings
 
@@ -489,7 +494,9 @@ Every asset must have:
 
 Choose effects by meaning, not by availability. Search exact event + sound, then inspect the original page and record it. Useful discovery queries include `camera flash sound effect mp3`, `transition whoosh sound effect mp3`, `BRUH reaction sound effect mp3`, `SpongeBob disappointed sound effect mp3`, `VINE BOOM sound effect mp3`, `check mark success sound effect mp3`, and `metallic riser sound effect mp3`.
 
-Use user-provided Drive sources first. MyInstants or other discovery sources may be used only when permitted and provenance is recorded. The event map must explicitly connect picture/VFX and SFX:
+Use the current source catalog first: overlay/visual-asset folder `https://drive.google.com/drive/folders/1d4C_wWLuWY8gNvoi_j4NGM_4ozSaI8xC`, owned SFX folder `https://drive.google.com/drive/folders/1PEUR55vC1ykFwTJBW2shylYxMskWnEWI`, and owned MEME SFX subfolder `https://drive.google.com/drive/folders/1VpJZYP9IRz-EO_2cmMQ1oqs61HukFJF4`. MyInstants is only a permitted fallback/discovery source, not a generic license. For the reference build, the exact pages were BRUH `https://www.myinstants.com/en/instant/bruh/`, FAHHHH `https://www.myinstants.com/en/instant/fahhhhhhhhhhhhhh-3525/`, check `https://www.myinstants.com/en/instant/check-mark-51857/`, and VINE BOOM `https://www.myinstants.com/en/instant/vine-boom-sound-70972/`. The fetched pages did not state an asset-specific license; record the rights decision and do not infer commercial permission. The full source table is in `docs/approved-source-catalog.md` and `templates/source-catalog.json`.
+
+The event map must explicitly connect picture/VFX and SFX:
 
 - white flash/zoom → camera-flash source, not generic pop;
 - slide → whoosh;
@@ -511,3 +518,19 @@ When the campaign profile calls for the Knife Rivals treatment:
 - the metallic riser is present under the CTA/closing line;
 - the riser ends exactly on the last video frame;
 - preflight fails when either source is unconfirmed or absent.
+
+## 19. External skill stack and reproducibility contract
+
+The workflow must not silently depend on an unnamed or moving external skill. The exact stack used to design and research this workflow is locked in `integrations/external-skill-lock.json`, with read-only instruction snapshots and licenses under `integrations/skill-snapshots/`.
+
+Use the stack in this order when the campaign requires the stage:
+
+1. Rea-video for reference-video decomposition and shot/event analysis.
+2. Watch-video only under its explicit `/watch-video` trigger or an explicit user request for its frame/transcript pipeline.
+3. Platform search/fetch first, then Scrapling for public-page extraction when normal retrieval is insufficient.
+4. BrowserSkill only for an authorized browser session and original-page inspection; never use it to extract secrets or bypass access controls.
+5. Humanizer only for an unapproved script draft; never apply it to approved VO, captions, claims, or timing.
+6. Earshot for semantic SFX search, description, and fit critique; user-selected sources and provenance remain authoritative.
+7. The Roblox visual/audio build, preflight, final-AAC verification, and delivery gates.
+
+Run `python scripts/verify_external_skill_lock.py` before using the stack. A missing runtime must be recorded. If a missing dependency prevents a factual, visual, source, or audio conclusion, stop instead of guessing. These dependencies improve reproducibility; they do not create a guarantee of identical output when the input media, model, permissions, or runtime behavior differs.

@@ -4,6 +4,16 @@ The right effect is chosen by the event meaning, not by a generic sound that hap
 
 ## Source hierarchy
 
+Before web discovery, use the user-designated source catalog in `docs/approved-source-catalog.md`:
+
+- Owned overlay/meme-picture folder: https://drive.google.com/drive/folders/1d4C_wWLuWY8gNvoi_j4NGM_4ozSaI8xC
+- Owned SFX library: https://drive.google.com/drive/folders/1PEUR55vC1ykFwTJBW2shylYxMskWnEWI
+- Owned MEME SFX subfolder: https://drive.google.com/drive/folders/1VpJZYP9IRz-EO_2cmMQ1oqs61HukFJF4
+- Current approved camera flash: https://drive.google.com/file/d/14nG2t97JAFRivkDk_8lGgnA-80c7leEu/view?usp=drivesdk
+- Permitted web discovery fallback: https://www.myinstants.com/ (exact page and usage review required)
+- Exact MyInstants pages used by the Knife Rivals reference: BRUH `https://www.myinstants.com/en/instant/bruh/`; FAHHHH `https://www.myinstants.com/en/instant/fahhhhhhhhhhhhhh-3525/`; check `https://www.myinstants.com/en/instant/check-mark-51857/`; VINE BOOM `https://www.myinstants.com/en/instant/vine-boom-sound-70972/`.
+- MyInstants terms reviewed at https://www.myinstants.com/en/terms_of_use.html. These pages exposed downloads but no asset-specific license; do not assume royalty-free or commercial rights. The exact source-page table, uploader notes, direct retrieval URLs, reference times, and Drive alternatives are in `approved-source-catalog.md` and `templates/source-catalog.json`.
+
 1. Exact user-provided Drive file.
 2. Approved local asset with provenance.
 3. Licensed/permissioned source such as a properly attributed sound library.

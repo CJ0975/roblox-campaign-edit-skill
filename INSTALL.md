@@ -14,7 +14,23 @@ If the AI platform supports native skills, register `SKILL.md` as the skill entr
 
 Do not put a GitHub token in prompts, files, URLs, or the repository.
 
-## 2. Initialize every new campaign
+## 2. Verify the external skill stack
+
+The repository includes commit-pinned instruction snapshots and third-party notices for the external capabilities used during the workflow: Rea-video, Watch-video, Scrapling, BrowserSkill, Earshot, and Humanizer.
+
+```bash
+python scripts/verify_external_skill_lock.py
+```
+
+This validates the lock and snapshots without installing or executing third-party code. To fetch the exact pinned repositories into a local runtime area, use:
+
+```bash
+python scripts/bootstrap_external_skills.py
+```
+
+Inspect and install each runtime only as needed. If a campaign stage needs a runtime command, install or expose the exact pinned dependency in the agent environment and record whether it was actually available. Never claim a reference was analyzed, a page was inspected, or an SFX was fit by a tool that was not run. Read `integrations/README.md` for the stage order and fallbacks.
+
+## 3. Initialize every new campaign
 
 ```bash
 python scripts/init_project.py \
@@ -44,7 +60,7 @@ my-roblox-campaign/
 └── output/
 ```
 
-## 3. Mandatory intake before editing
+## 4. Mandatory intake before editing
 
 The AI agent must ask for and record the campaign brief before touching the timeline:
 
@@ -60,7 +76,9 @@ The AI agent must ask for and record the campaign brief before touching the time
 
 If the user has not supplied a final script/VO, the agent may draft a script, but must get approval before creating the final VO or editing. The video is not allowed to proceed on an unapproved narration draft.
 
-## 4. Search and source real assets
+## 5. Search and source real assets
+
+Start with the user-designated sources in `docs/approved-source-catalog.md` and the copied `source-catalog.json`: the owned overlay/meme-picture folder, owned SFX folder, MEME SFX subfolder, and approved camera-flash file are recorded there. MyInstants is a permitted discovery site only when the user allows it and the exact original page is recorded.
 
 For picture overlays, search the exact emotion and format, for example:
 
@@ -82,12 +100,13 @@ For SFX, search semantically, for example:
 - `check mark success sound effect mp3`
 - `metallic riser sound effect mp3`
 
-Prefer user-provided Drive files, then licensed/permissioned sources. Discovery sites such as MyInstants may be used only when permitted and the exact source page is recorded. A generic pop is not a camera flash.
+Prefer the two resolved Drive libraries and their exact IDs in `docs/approved-source-catalog.md`, then licensed/permissioned sources. The Knife Rivals reference's exact MyInstants pages are recorded there for BRUH, FAHHHH, check mark, and VINE BOOM; the SpongeBob cue is a Drive file, not a MyInstants page. MyInstants pages did not show an asset-specific license, so do not infer royalty-free or commercial rights. A generic pop is not a camera flash.
 
-## 5. Fill the input contract
+## 6. Fill the input contract
 
-Before editing, complete `project-config.json`, `intake-form.md`, `asset-provenance.json`, `asset-research-log.csv`, `shot-plan.csv`, and `visual-audio-event-map.csv`. Replace every placeholder and set the status gate only after the user has actually approved the inputs. Confirm:
+Before editing, complete `project-config.json`, verify `integrations/external-skill-lock.json` and the stage-specific runtime/agent capabilities, then complete `intake-form.md`, `asset-provenance.json`, `asset-research-log.csv`, `shot-plan.csv`, and `visual-audio-event-map.csv`. Replace every placeholder and set the status gates only after the user has actually approved the inputs and the external capabilities have been verified. Confirm:
 
+- `external_skill_status` is `verified`;
 - `intake_status` is `complete`;
 - `script_approved` is `true`;
 - `voiceover_status` and `caption_status` are `approved`;
@@ -99,7 +118,7 @@ Before editing, complete `project-config.json`, `intake-form.md`, `asset-provena
 
 The initializer deliberately writes `pending`/false values and starter files. Do not change those values just to make a check pass; complete the intake first.
 
-## 6. Run preflight and provenance checks
+## 7. Run preflight and provenance checks
 
 ```bash
 python scripts/preflight.py --config ../projects/my-roblox-campaign/project-config.json
@@ -110,11 +129,11 @@ python scripts/check_asset_provenance.py \
 
 Both checks must pass before the AI starts rendering. A failed check is a stop condition, not a warning to ignore.
 
-## 7. Give the AI agent the canonical instruction
+## 8. Give the AI agent the canonical instruction
 
 > Work inside the supplied project workspace. Read `AGENTS.md`, `SKILL.md`, and the premium profile from the Roblox Campaign Video Editor repository. Start with intake: require the campaign brief, approved script/final VO, approved captions, gameplay, selected intro/outro, and delivery destination before editing. Search for accurate real picture/GIF overlays and semantic SFX, inspect original source pages, and record provenance. Emojis are not substitutes for picture overlays. When the camera-flash source is selected, make it the only intro cue unless a second impact is explicitly requested. Build the visual edit first, then build a lead-trimmed, level-matched SFX bus with deterministic narration ducking. Run every QA gate and write measured results before presenting or uploading the final MP4.
 
-## 8. Definition of done
+## 9. Definition of done
 
 The agent must produce:
 
@@ -132,7 +151,7 @@ The agent must produce:
 - final AAC cue checks and full decode pass;
 - verified upload link if delivery was requested.
 
-## 9. Updating the skill
+## 10. Updating the skill
 
 Pull the latest repository before starting a new campaign:
 

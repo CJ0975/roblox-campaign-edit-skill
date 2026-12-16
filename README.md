@@ -27,11 +27,14 @@ https://github.com/CJ0975/roblox-campaign-edit-skill
 - `docs/intake-before-editing.md` — required questions and stop conditions.
 - `docs/meme-and-overlay-sourcing.md` — online search method for accurate real reactions/pictures/GIFs/branding.
 - `docs/sfx-sourcing-and-semantic-matching.md` — SFX discovery, source hierarchy, and event matching.
+- `docs/approved-source-catalog.md` and `templates/source-catalog.json` — resolved current Drive library links/IDs, exact MyInstants reference pages, rights notes, and semantic event mapping.
 - `prompts/` — focused production, VFX, tracking, audio, camera-flash, riser, recovery, and QA prompts.
+- `integrations/` — pinned external skill/tool lock, read-only snapshots, integration order, and third-party notices for Rea-video, Watch-video, Scrapling, BrowserSkill, Earshot, and Humanizer.
 - `templates/` — intake form, project config/status gate, shot plan, SFX event plan, visual/audio event map, provenance, asset research, QA report, and agent runbook.
 - `scripts/init_project.py` — creates the standard campaign workspace.
 - `scripts/preflight.py` — blocks editing when brief/VO/assets/intro/outro/event maps are missing or ambiguous.
 - `scripts/check_asset_provenance.py` — rejects missing provenance and emoji-only visual substitutions.
+- `scripts/verify_external_skill_lock.py` and `scripts/bootstrap_external_skills.py` — validate and optionally fetch the exact pinned external skill/tool stack without running third-party setup code.
 - `scripts/verify_package.py` — validates package completeness, JSON, and credential safety.
 - `scripts/build_sfx_bus.py` — trims lead silence, level-matches sources, schedules SFX, stretches the riser, and emits deterministic ducking.
 - `scripts/mix_audio.py` — combines normalized VO and SFX using the duck envelope with fixed headroom.
@@ -48,6 +51,7 @@ Every campaign follows the same sequence:
 
 ```text
 read agent contract
+→ verify the pinned external skill stack
 → initialize workspace
 → collect campaign brief
 → receive/approve script and final VO

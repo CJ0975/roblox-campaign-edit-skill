@@ -1,5 +1,7 @@
 {
   "project": "PROJECT_NAME",
+  "external_skill_lock": "integrations/external-skill-lock.json",
+  "external_skill_status": "pending",
   "intake_status": "pending",
   "campaign_brief": "brief/campaign-brief.md",
   "brief_references": "brief/reference-links.md",
@@ -37,6 +39,7 @@
   "visual_audio_event_map": "visual-audio-event-map.csv",
   "asset_provenance": "asset-provenance.json",
   "asset_research_log": "asset-research-log.csv",
+  "source_catalog": "source-catalog.json",
   "visual_asset_policy": "real-picture-or-gif-overlays-no-emoji-substitutes",
   "mix": {
     "voice_target_lufs": -16.0,

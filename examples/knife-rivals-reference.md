@@ -14,7 +14,12 @@ This is a method reference. Reuse the workflow, not the campaign-specific claims
 
 ## v15 audio decisions
 
+- Source catalog: `docs/approved-source-catalog.md` and `templates/source-catalog.json`.
+- Overlay/visual-asset library: https://drive.google.com/drive/folders/1d4C_wWLuWY8gNvoi_j4NGM_4ozSaI8xC.
+- Owned SFX library: https://drive.google.com/drive/folders/1PEUR55vC1ykFwTJBW2shylYxMskWnEWI; owned MEME subfolder: https://drive.google.com/drive/folders/1VpJZYP9IRz-EO_2cmMQ1oqs61HukFJF4.
 - Intro source: `camera-flash-sound-effect.mp3`, user-selected from Drive folder `1PEUR55vC1ykFwTJBW2shylYxMskWnEWI`.
+- Reference MyInstants page provenance: BRUH `https://www.myinstants.com/en/instant/bruh/`; FAHHHH `https://www.myinstants.com/en/instant/fahhhhhhhhhhhhhh-3525/`; check `https://www.myinstants.com/en/instant/check-mark-51857/`; VINE BOOM `https://www.myinstants.com/en/instant/vine-boom-sound-70972/`.
+- SpongeBob disappointed sound: Drive file `1nYniwh368_A5FbCNIfti0iluEo54X1Ox`; no MyInstants page was used for that cue.
 - Camera-flash audible onset: 0.00s with the white flash/zoom-out.
 - Lead silence removed from every MP3 before placement.
 - Effects level-matched before event gains.

@@ -1,0 +1,159 @@
+{
+  "catalog_version": "1.0",
+  "resolved_on": "2026-11-25",
+  "resolved_timezone": "Asia/Manila",
+  "source_priority": [
+    "current user-owned Google Drive libraries",
+    "approved/licensed source with recorded provenance",
+    "permitted MyInstants discovery with exact page provenance",
+    "stop and ask rather than guess"
+  ],
+  "user_owned_drive_sources": {
+    "overlay_and_visual_asset_library": {
+      "name": "Memes",
+      "folder_id": "1d4C_wWLuWY8gNvoi_j4NGM_4ozSaI8xC",
+      "url": "https://drive.google.com/drive/folders/1d4C_wWLuWY8gNvoi_j4NGM_4ozSaI8xC",
+      "role": "accurate real reaction pictures and visual overlays",
+      "resolution_evidence": "Connected Drive inventory returned 21 JPEG/PNG files under this folder",
+      "usage_rights_note": "Drive access/ownership is provenance, not a blanket public license; record selected file ID, filename, permission, and approval"
+    },
+    "owned_sfx_library": {
+      "folder_id": "1PEUR55vC1ykFwTJBW2shylYxMskWnEWI",
+      "url": "https://drive.google.com/drive/folders/1PEUR55vC1ykFwTJBW2shylYxMskWnEWI",
+      "role": "first-choice source for campaign SFX",
+      "resolution_evidence": "Connected Drive inventory returned 19 direct children, including campaign SFX and the MEME subfolder",
+      "usage_rights_note": "Use the user-owned source when approved; record exact file ID and filename"
+    },
+    "owned_meme_sfx_subfolder": {
+      "name": "MEME",
+      "folder_id": "1VpJZYP9IRz-EO_2cmMQ1oqs61HukFJF4",
+      "url": "https://drive.google.com/drive/folders/1VpJZYP9IRz-EO_2cmMQ1oqs61HukFJF4",
+      "role": "user-owned meme and reaction SFX",
+      "resolution_evidence": "Connected Drive inventory returned 30 MP3 files under this folder"
+    },
+    "reference_files": [
+      {
+        "role": "intro flash",
+        "filename": "camera-flash-sound-effect.mp3",
+        "file_id": "14nG2t97JAFRivkDk_8lGgnA-80c7leEu",
+        "url": "https://drive.google.com/file/d/14nG2t97JAFRivkDk_8lGgnA-80c7leEu/view?usp=drivesdk",
+        "usage": "only intro cue by default",
+        "usage_rights_note": "user-owned Drive source; permission-based"
+      },
+      {
+        "role": "outro riser",
+        "filename": "popular-riser-metallic-sound-effect.mp3",
+        "file_id": "1Nt8Gn8CrEt0TKflIamFkI2EhTxYevUOb",
+        "url": "https://drive.google.com/file/d/1Nt8Gn8CrEt0TKflIamFkI2EhTxYevUOb/view?usp=drivesdk",
+        "usage": "CTA/closing riser ending at the final frame",
+        "usage_rights_note": "user-owned Drive source; permission-based"
+      },
+      {
+        "role": "SpongeBob reaction",
+        "filename": "spongebob-disappointed-sound-effect_isePyIO.mp3",
+        "file_id": "1nYniwh368_A5FbCNIfti0iluEo54X1Ox",
+        "url": "https://drive.google.com/file/d/1nYniwh368_A5FbCNIfti0iluEo54X1Ox/view?usp=drivesdk",
+        "usage": "disappointed SpongeBob reaction",
+        "usage_rights_note": "user-owned Drive source in MEME; no MyInstants page used for this cue in the reference"
+      },
+      {
+        "role": "check cue copy",
+        "filename": "check-mark_oPG7Xo5.mp3",
+        "file_id": "1iBaykiub64NGTIKM6DUcPmjaP-WiktT_",
+        "url": "https://drive.google.com/file/d/1iBaykiub64NGTIKM6DUcPmjaP-WiktT_/view?usp=drivesdk",
+        "usage": "green flicker/check event",
+        "usage_rights_note": "user-owned Drive copy preferred for a new approved build"
+      },
+      {
+        "role": "BRUH copy",
+        "filename": "bruh.mp3",
+        "file_id": "1J7I_LxjAU-1blGi5pfSQaZ_gY1EFakh3",
+        "url": "https://drive.google.com/file/d/1J7I_LxjAU-1blGi5pfSQaZ_gY1EFakh3/view?usp=drivesdk",
+        "usage": "confused/deadpan reaction",
+        "usage_rights_note": "user-owned Drive copy preferred for a new approved build"
+      },
+      {
+        "role": "VINE BOOM copy",
+        "filename": "vine-boom.mp3",
+        "file_id": "1Qit5U5UKd3Sahl9dqSR65hpYRLm9wWxu",
+        "url": "https://drive.google.com/file/d/1Qit5U5UKd3Sahl9dqSR65hpYRLm9wWxu/view?usp=drivesdk",
+        "usage": "shocked reveal/reaction punctuation",
+        "usage_rights_note": "user-owned Drive copy preferred for a new approved build"
+      },
+      {
+        "role": "FAHHHH copy",
+        "filename": "faaah.mp3",
+        "file_id": "1ve9TfXE5Dx3mXx8UDVlKr_qWGlLWMQpY",
+        "url": "https://drive.google.com/file/d/1ve9TfXE5Dx3mXx8UDVlKr_qWGlLWMQpY/view?usp=drivesdk",
+        "usage": "shouting/shock reaction, strongly attenuated",
+        "usage_rights_note": "user-owned Drive copy preferred for a new approved build"
+      }
+    ]
+  },
+  "myinstants": {
+    "site_url": "https://www.myinstants.com/",
+    "terms_url": "https://www.myinstants.com/en/terms_of_use.html",
+    "rights_note": "The selected pages expose MP3 downloads but no asset-specific Creative Commons, royalty-free, or commercial-use license. Do not infer a license from a download button. Use only when the user permits third-party meme-SFX sourcing and record the rights decision.",
+    "page_checked_on": "2026-11-25",
+    "selected_reference_pages": [
+      {
+        "semantic_event": "confused/deadpan reaction to the mistake beat",
+        "cue": "BRUH",
+        "page_url": "https://www.myinstants.com/en/instant/bruh/",
+        "download_url": "https://www.myinstants.com/media/sounds/movie_1.mp3",
+        "page_title": "BRUH - Instant Sound Effect Button | Myinstants",
+        "uploader_if_shown": "tyronebigthugs213",
+        "reference_time_seconds": 5.58,
+        "reference_role": "starts with the confused-monkey reaction"
+      },
+      {
+        "semantic_event": "shouting/shock reaction",
+        "cue": "FAHHHHHHHHHHHHHH",
+        "page_url": "https://www.myinstants.com/en/instant/fahhhhhhhhhhhhhh-3525/",
+        "download_url": "https://www.myinstants.com/media/sounds/fahhhhhhhhhhhhhh.mp3",
+        "page_title": "FAHHHHHHHHHHHHHH - Instant Sound Effect Button | Myinstants",
+        "uploader_if_shown": "axelito__",
+        "reference_time_seconds": 8.68,
+        "reference_role": "starts with the shouting reaction; only strongly attenuated meme cue"
+      },
+      {
+        "semantic_event": "success/confirmation beat",
+        "cue": "check mark",
+        "page_url": "https://www.myinstants.com/en/instant/check-mark-51857/",
+        "download_url": "https://www.myinstants.com/media/sounds/check-mark_oPG7Xo5.mp3",
+        "page_title": "check mark - Instant Sound Effect Button | Myinstants",
+        "uploader_if_shown": "ngarag",
+        "reference_time_seconds": 17.66,
+        "reference_role": "starts with the green flicker/check treatment"
+      },
+      {
+        "semantic_event": "shocked reveal/reaction punctuation",
+        "cue": "VINE BOOM SOUND",
+        "page_url": "https://www.myinstants.com/en/instant/vine-boom-sound-70972/",
+        "download_url": "https://www.myinstants.com/media/sounds/vine-boom.mp3",
+        "page_title": "VINE BOOM SOUND - Instant Sound Effect Button | Myinstants",
+        "uploader_if_shown": null,
+        "reference_time_seconds": 28.3,
+        "reference_role": "starts with the shocked Pikachu reaction"
+      }
+    ],
+    "not_used_for_reference": [
+      {
+        "cue": "SpongeBob disappointed",
+        "source": "Google Drive",
+        "file_id": "1nYniwh368_A5FbCNIfti0iluEo54X1Ox",
+        "note": "Do not invent a MyInstants page for this cue"
+      }
+    ]
+  },
+  "required_per_asset_fields": [
+    "source_url_or_drive_id",
+    "exact_filename_or_page_title",
+    "license_or_usage_note",
+    "semantic_event",
+    "local_path",
+    "approval_status",
+    "lead_silence_measurement_and_trim",
+    "final_aac_verification"
+  ]
+}

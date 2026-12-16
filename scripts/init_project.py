@@ -7,6 +7,7 @@ Usage:
 from __future__ import annotations
 import argparse
 import json
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +32,7 @@ def main():
         'templates/sfx-event-plan.json': 'sfx-event-plan.json',
         'templates/visual-audio-event-map.csv': 'visual-audio-event-map.csv',
         'templates/asset-provenance.json': 'asset-provenance.json',
+        'templates/source-catalog.json': 'source-catalog.json',
         'templates/asset-research-log.csv': 'asset-research-log.csv',
         'templates/qa-report.md': 'qa-report.md',
         'templates/agent-runbook.md': 'agent-runbook.md',
@@ -38,6 +40,7 @@ def main():
     for source, destination in copies.items():
         text = (ROOT / source).read_text().replace('PROJECT_NAME', args.name)
         (project / destination).write_text(text)
+    shutil.copytree(ROOT / 'integrations', project / 'integrations')
 
     (project / 'brief/campaign-brief.md').write_text(
         f'# Campaign brief — {args.name}\n\n'
@@ -55,6 +58,8 @@ def main():
     config = json.loads((project / 'project-config.json').read_text())
     config.update({
         'project': args.name,
+        'external_skill_lock': 'integrations/external-skill-lock.json',
+        'external_skill_status': 'pending',
         'intake_status': 'pending',
         'campaign_brief': 'brief/campaign-brief.md',
         'brief_references': 'brief/reference-links.md',
@@ -90,6 +95,7 @@ def main():
         'visual_audio_event_map': 'visual-audio-event-map.csv',
         'asset_provenance': 'asset-provenance.json',
         'asset_research_log': 'asset-research-log.csv',
+        'source_catalog': 'source-catalog.json',
         'visual_asset_policy': 'real-picture-or-gif-overlays-no-emoji-substitutes',
     })
     (project / 'project-config.json').write_text(json.dumps(config, indent=2) + '\n')
@@ -98,11 +104,12 @@ def main():
 
 This workspace was initialized by the Roblox Campaign Video Editor skill.
 
-Do not edit before completing the intake, approving the script and final VO, approving captions, confirming selected real assets, and confirming delivery requirements.
+Do not edit before verifying the external skill stack, completing the intake, approving the script and final VO, approving captions, confirming selected real assets, and confirming delivery requirements.
 
-The starter state is intentionally invalid. Complete the files and set the approval/status fields in `project-config.json`; then run both checks:
+The starter state is intentionally invalid. Complete the files and set the approval/status fields in `project-config.json`; verify the external runtime/agent capabilities and set `external_skill_status` to `verified`; then run all checks:
 
 ```bash
+python /path/to/roblox-campaign-edit-skill/scripts/verify_external_skill_lock.py --lock integrations/external-skill-lock.json --root .
 python /path/to/roblox-campaign-edit-skill/scripts/preflight.py --config project-config.json
 python /path/to/roblox-campaign-edit-skill/scripts/check_asset_provenance.py --provenance asset-provenance.json --research-log asset-research-log.csv
 ```

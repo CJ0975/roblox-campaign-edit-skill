@@ -15,7 +15,9 @@ Use this checklist in order. Do not skip a checked stage.
 - [ ] Initialize or open the project workspace.
 - [ ] Confirm VO parts and approved caption/Whisper JSON.
 - [ ] Confirm gameplay source and usable ranges.
+- [ ] Read `source-catalog.json`; confirm the overlay folder and owned SFX folder are the first search locations.
 - [ ] Confirm intro and outro sources.
+- [ ] For every MyInstants cue, record the exact original page URL and rights note; the homepage alone is insufficient.
 - [ ] Record provenance.
 - [ ] Complete shot plan and event plan.
 - [ ] Run preflight.

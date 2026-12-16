@@ -8,23 +8,24 @@ Do not start editing until the intake is complete. The agent must have the campa
 
 ## Required order
 
-1. Read `AGENTS.md`, `SKILL.md`, `INSTALL.md`, and `docs/intake-before-editing.md`.
-2. Run `python scripts/verify_package.py`.
-3. Initialize a project with `python scripts/init_project.py` or use an existing project workspace.
-4. Ask the intake questions and record them in `project-config.json` and the intake form.
-5. Receive or create an approved script. If a new script is drafted, get approval before making VO or editing.
-6. Receive the final VO and approved caption/Whisper files before visual editing.
-7. Inventory gameplay and references.
-8. Search for and approve accurate real picture/GIF overlays and SFX; record every source.
-9. Fill `shot-plan.csv`, `sfx-event-plan.json`, `visual-audio-event-map.csv`, `asset-provenance.json`, and `asset-research-log.csv`.
-10. Set the recorded intake/status fields only after the user has approved the brief, script, final VO, captions, selected assets, CTA/date, and destination.
-11. Run `python scripts/preflight.py --config project-config.json`.
-12. Run `python scripts/check_asset_provenance.py --provenance asset-provenance.json --research-log asset-research-log.csv`.
-13. Build the visual edit from the shot plan.
-14. Build the SFX bus with lead-silence trimming and per-clip level matching.
-15. Mix with deterministic narration ducking.
-16. Run caption, visual, VFX, SFX, final-AAC, loudness, true-peak, safe-zone, and full-decode QA.
-17. Write the QA report and upload only after every gate passes.
+1. Read `AGENTS.md`, `SKILL.md`, `INSTALL.md`, `docs/intake-before-editing.md`, and `integrations/README.md`.
+2. Run `python scripts/verify_package.py` and `python scripts/verify_external_skill_lock.py`.
+3. Check the stage-specific external runtimes against `integrations/external-skill-lock.json`; use `python scripts/bootstrap_external_skills.py` when exact repositories are needed; do not claim a tool was run when it is unavailable.
+4. Initialize a project with `python scripts/init_project.py` or use an existing project workspace.
+5. Ask the intake questions and record them in `project-config.json` and the intake form.
+6. Receive or create an approved script. If a new script is drafted, get approval before making VO or editing.
+7. Receive the final VO and approved caption/Whisper files before visual editing.
+8. Inventory gameplay and references.
+9. Search for and approve accurate real picture/GIF overlays and SFX; record every source.
+10. Fill `shot-plan.csv`, `sfx-event-plan.json`, `visual-audio-event-map.csv`, `asset-provenance.json`, and `asset-research-log.csv`.
+11. Set the recorded intake/status fields only after the user has approved the brief, script, final VO, captions, selected assets, CTA/date, and destination.
+12. Run `python scripts/preflight.py --config project-config.json`.
+13. Run `python scripts/check_asset_provenance.py --provenance asset-provenance.json --research-log asset-research-log.csv`.
+14. Build the visual edit from the shot plan.
+15. Build the SFX bus with lead-silence trimming and per-clip level matching.
+16. Mix with deterministic narration ducking.
+17. Run caption, visual, VFX, SFX, final-AAC, loudness, true-peak, safe-zone, and full-decode QA.
+18. Write the QA report and upload only after every gate passes.
 
 ## Intake is mandatory
 
@@ -48,7 +49,8 @@ Do not infer these from a vague request.
 
 - Use real relevant PNGs, GIFs, photos, transparent reactions, and official brand assets.
 - Emojis are forbidden as substitutes unless the user explicitly requests emojis.
-- Search for the exact emotion/reaction and format, inspect the original source page, and record the source URL/Drive ID.
+- Start from `docs/approved-source-catalog.md` and the copied `source-catalog.json`: search the resolved overlay folder `1d4C_wWLuWY8gNvoi_j4NGM_4ozSaI8xC` and SFX folder `1PEUR55vC1ykFwTJBW2shylYxMskWnEWI` first; inspect the exact file and record its ID.
+- Search for the exact emotion/reaction and format, inspect the original source page, and record the source URL/Drive ID. MyInstants is permitted only with the exact page URL and rights note listed in the catalog.
 - Never use a generic reaction merely because it is easy to find.
 - Never generate fake reaction cards when real picture overlays are required.
 - Never let a picture cover tracked arrow/circle cues or important gameplay.

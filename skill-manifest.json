@@ -1,7 +1,7 @@
 {
   "name": "roblox-campaign-edit",
   "display_name": "Roblox Campaign Video Editor",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "entrypoint": "SKILL.md",
   "type": "reusable-ai-production-skill",
   "scope": "narration-led Roblox campaign and launch videos",
@@ -49,14 +49,18 @@
     "destination folder or repository",
     "completed intake form",
     "visual/audio event map",
-    "asset research log"
+    "asset research log",
+    "resolved source catalog for owned Drive and permitted web sources",
+    "commit-pinned external skill lock and snapshots"
   ],
   "outputs": [
     "final MP4",
     "edit-plan.json",
     "asset-provenance.json",
     "sfx-event-plan.json",
-    "qa-report.md"
+    "qa-report.md",
+    "external-skill-lock.json",
+    "external dependency availability report"
   ],
   "required_quality_gates": [
     "1080x1920 and 60fps",
@@ -73,8 +77,12 @@
     "brief/VO intake approval",
     "real overlay asset provenance",
     "semantic visual/SFX event map",
+    "explicit owned-Drive and exact MyInstants source catalog",
     "camera-flash intro presence",
-    "metallic riser presence and exact end"
+    "metallic riser presence and exact end",
+    "pinned external skill lock",
+    "stage-specific external capability verification",
+    "bootstrap of pinned external repositories without executing third-party setup"
   ],
   "tool_equivalents": [
     "FFmpeg/FFprobe or equivalent",
@@ -88,6 +96,8 @@
     "agent_entrypoint": "AGENTS.md",
     "skill_entrypoint": "SKILL.md",
     "installation_guide": "INSTALL.md",
+    "source_catalog": "docs/approved-source-catalog.md",
+    "source_catalog_template": "templates/source-catalog.json",
     "premium_profile": "profiles/premium-roblox-campaign.json",
     "preflight": "scripts/preflight.py",
     "package_verifier": "scripts/verify_package.py",
@@ -105,5 +115,19 @@
       "qa",
       "deliver"
     ]
+  },
+  "external_skill_stack": {
+    "lockfile": "integrations/external-skill-lock.json",
+    "verification": "scripts/verify_external_skill_lock.py",
+    "snapshots": "integrations/skill-snapshots",
+    "dependencies": [
+      "rea-video",
+      "watch-video-skill",
+      "scrapling",
+      "browserskill",
+      "earshot",
+      "humanizer"
+    ],
+    "policy": "snapshots document the exact instructions used; stage-specific runtimes must be installed/exposed and never claimed when unavailable"
   }
 }

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -19,6 +20,25 @@ REQUIRED = [
     'docs/intake-before-editing.md',
     'docs/meme-and-overlay-sourcing.md',
     'docs/sfx-sourcing-and-semantic-matching.md',
+    'docs/approved-source-catalog.md',
+    'integrations/README.md',
+    'integrations/THIRD-PARTY-NOTICES.md',
+    'integrations/external-skill-lock.json',
+    'integrations/skill-snapshots/rea-video/SKILL.md',
+    'integrations/skill-snapshots/rea-video/LICENSE',
+    'integrations/skill-snapshots/watch-video/SKILL.md',
+    'integrations/skill-snapshots/watch-video/LICENSE',
+    'integrations/skill-snapshots/scrapling/SKILL.md',
+    'integrations/skill-snapshots/scrapling/LICENSE',
+    'integrations/skill-snapshots/browserskill/SKILL.md',
+    'integrations/skill-snapshots/browserskill/LICENSE',
+    'integrations/skill-snapshots/earshot/README.md',
+    'integrations/skill-snapshots/earshot/SFX.md',
+    'integrations/skill-snapshots/earshot/VALIDATION.md',
+    'integrations/skill-snapshots/earshot/INTEGRATION.md',
+    'integrations/skill-snapshots/earshot/LICENSE',
+    'integrations/skill-snapshots/humanizer/SKILL.md',
+    'integrations/skill-snapshots/humanizer/LICENSE',
     'scripts/README.md',
     'scripts/build_sfx_bus.py',
     'scripts/mix_audio.py',
@@ -26,10 +46,12 @@ REQUIRED = [
     'scripts/init_project.py',
     'scripts/validate_captions.py',
     'scripts/check_asset_provenance.py',
+    'scripts/bootstrap_external_skills.py',
     'templates/README.md',
     'templates/project-config.json',
     'templates/sfx-event-plan.json',
     'templates/asset-provenance.json',
+    'templates/source-catalog.json',
     'templates/asset-research-log.csv',
     'templates/shot-plan.csv',
     'templates/intake-form.md',
@@ -66,7 +88,7 @@ def main() -> int:
             if re.search(pattern, text):
                 errors.append(f'possible credential in repository file: {path.relative_to(ROOT)}')
 
-    for relative in ('skill-manifest.json', 'profiles/premium-roblox-campaign.json', 'templates/project-config.json', 'templates/sfx-event-plan.json', 'templates/asset-provenance.json'):
+    for relative in ('skill-manifest.json', 'profiles/premium-roblox-campaign.json', 'templates/project-config.json', 'templates/sfx-event-plan.json', 'templates/asset-provenance.json', 'integrations/external-skill-lock.json', 'templates/source-catalog.json'):
         path = ROOT / relative
         if path.exists():
             try:
@@ -85,6 +107,14 @@ def main() -> int:
             errors.append('skill-manifest.json version does not match premium profile version')
     except Exception as exc:
         errors.append(f'version consistency check failed: {exc}')
+
+    dependency_checker = ROOT / 'scripts/verify_external_skill_lock.py'
+    if dependency_checker.exists():
+        checked = subprocess.run([sys.executable, str(dependency_checker)], text=True, capture_output=True, check=False)
+        if checked.returncode:
+            errors.append(f'external skill lock verification failed: {checked.stdout.strip() or checked.stderr.strip()}')
+    else:
+        errors.append('missing external skill lock verifier')
 
     for relative, phrases in RULES.items():
         path = ROOT / relative

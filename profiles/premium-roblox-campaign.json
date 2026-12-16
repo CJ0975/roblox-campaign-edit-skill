@@ -1,8 +1,14 @@
 {
   "profile_name": "premium-roblox-campaign",
-  "profile_version": "1.4.0",
+  "profile_version": "1.5.0",
   "creative": {
-    "feel": ["energetic", "clean", "readable", "campaign-focused", "restrained"],
+    "feel": [
+      "energetic",
+      "clean",
+      "readable",
+      "campaign-focused",
+      "restrained"
+    ],
     "captions": "hard-pop only",
     "reaction_assets": "real relevant PNG/GIF/image assets; emoji-only substitutions forbidden",
     "mirroring": "forbidden for text-bearing footage"
@@ -44,7 +50,7 @@
     "voice_target_lufs": -16.0,
     "sfx_source_peak_match_dbfs": -4.0,
     "short_cue_duck_db": "3-6",
-    "fixed_headroom_linear": 0.90,
+    "fixed_headroom_linear": 0.9,
     "true_peak_target_dbfs": "<= -1.5",
     "check_final_aac": true,
     "trim_leading_mp3_silence": true,
@@ -73,6 +79,36 @@
     "shock_or_pikachu": "VINE BOOM",
     "closing_cta": "metallic riser ending at video_end"
   },
-  "required_outputs": ["final.mp4", "qa-report.md", "asset-provenance.json", "sfx-event-plan.json", "visual-audio-event-map.csv"],
-  "stop_conditions": ["missing brief", "unapproved script or VO", "missing captions/Whisper timing", "missing selected asset provenance", "missing delivery destination", "ambiguous selected source", "caption mismatch", "failed decode", "failed final-AAC cue check", "unconfirmed destination"]
+  "required_outputs": [
+    "final.mp4",
+    "qa-report.md",
+    "asset-provenance.json",
+    "sfx-event-plan.json",
+    "visual-audio-event-map.csv"
+  ],
+  "stop_conditions": [
+    "missing brief",
+    "unapproved script or VO",
+    "missing captions/Whisper timing",
+    "missing selected asset provenance",
+    "missing delivery destination",
+    "ambiguous selected source",
+    "caption mismatch",
+    "failed decode",
+    "failed final-AAC cue check",
+    "unconfirmed destination"
+  ],
+  "external_skill_stack": {
+    "lockfile": "integrations/external-skill-lock.json",
+    "verification": "scripts/verify_external_skill_lock.py",
+    "required_before_stage_use": true,
+    "dependencies": [
+      "rea-video",
+      "watch-video-skill",
+      "scrapling",
+      "browserskill",
+      "earshot",
+      "humanizer"
+    ]
+  }
 }

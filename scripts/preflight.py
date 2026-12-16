@@ -195,6 +195,26 @@ def check_event_map(cfg: dict, base: Path, errors: list[str]) -> None:
             errors.append(f'event map row {label} must record provenance before editing')
 
 
+def check_external_lock(cfg: dict, base: Path, errors: list[str]) -> None:
+    lock = check_input_file(cfg, 'external_skill_lock', base, errors)
+    if lock is None:
+        return
+    checker = Path(__file__).with_name('verify_external_skill_lock.py')
+    completed = subprocess.run(
+        [sys.executable, str(checker), '--lock', str(lock), '--root', str(base)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if completed.returncode:
+        try:
+            result = json.loads(completed.stdout)
+            for error in result.get('errors', []):
+                errors.append(f'external skill lock: {error}')
+        except Exception:
+            errors.append(f'external skill lock verifier failed: {completed.stdout.strip() or completed.stderr.strip()}')
+
+
 def check_provenance(cfg: dict, base: Path, errors: list[str]) -> None:
     provenance = check_input_file(cfg, 'asset_provenance', base, errors)
     research = check_input_file(cfg, 'asset_research_log', base, errors)
@@ -231,7 +251,7 @@ def main() -> int:
     base = config_path.parent
 
     required_fields = [
-        'project', 'intake_status', 'campaign_brief', 'brief_references', 'intake_form', 'approved_script',
+        'project', 'external_skill_lock', 'external_skill_status', 'intake_status', 'campaign_brief', 'brief_references', 'intake_form', 'approved_script',
         'shot_plan', 'script_approved', 'voiceover_status', 'caption_status', 'selected_assets_confirmed',
         'delivery_destination', 'cta_text', 'campaign_date_or_none', 'duration_seconds', 'sample_rate',
         'visual_master', 'voice_file', 'caption_json', 'whisper_json', 'output_video', 'output_audio',
@@ -244,6 +264,8 @@ def main() -> int:
         elif isinstance(cfg[key], str) and PLACEHOLDER.search(cfg[key]):
             errors.append(f'placeholder remains in config field: {key}')
 
+    if cfg.get('external_skill_status') != 'verified':
+        errors.append('external_skill_status must be verified before editing')
     if cfg.get('intake_status') != 'complete':
         errors.append('intake_status must be complete before editing')
     if cfg.get('script_approved') is not True:
@@ -263,7 +285,7 @@ def main() -> int:
 
     text_inputs = {'campaign_brief', 'brief_references', 'intake_form', 'approved_script'}
     input_keys = [
-        'campaign_brief', 'brief_references', 'intake_form', 'approved_script', 'shot_plan', 'visual_master',
+        'external_skill_lock', 'campaign_brief', 'brief_references', 'intake_form', 'approved_script', 'shot_plan', 'visual_master',
         'voice_file', 'caption_json', 'whisper_json', 'intro_source', 'outro_riser_source', 'events_file',
         'visual_audio_event_map', 'asset_provenance', 'asset_research_log',
     ]
@@ -283,6 +305,7 @@ def main() -> int:
     except Exception:
         errors.append('sample_rate must be numeric')
 
+    check_external_lock(cfg, base, errors)
     if checked.get('shot_plan'):
         shot_text = checked['shot_plan'].read_text(errors='ignore')
         if PLACEHOLDER.search(shot_text):
